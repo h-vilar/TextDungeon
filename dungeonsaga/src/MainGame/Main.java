@@ -1,14 +1,9 @@
 package MainGame;
 
-import Enemies.Enemy;
-import Enemies.KirinDragon;
-import Player.Fairy;
-import Player.Geni;
-import Player.Jogador;
-import Player.Sasquatch;
-import Text.ConsolePane;
-import Text.Cores;
-import Text.TextDungeon;
+import Enemies.*;
+import Player.*;
+import Sound.Musica;
+import Text.*;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -17,131 +12,41 @@ import java.util.Scanner;
 public class Main {
 
     private static Scanner sc;
-    private static void TextDungeon() {
+    private static ArrayList<Enemy> inimigos = new ArrayList<>();
+    private static ArrayList<Jogador> herois = new ArrayList<>();
+    private static Jogador P1, P2;
 
-        /* na hora de começar a batalha, um inimigo aleatorio da lista de inimigos vai ser
-        selecionado. por isso que não pode adicionar o boss nessa lista; vai ter uma outra
-        lista pra selecionar um dos bosses aleatoriamente na parte do gameloop que tiver
-        que ser o boss.
-         */
-        ArrayList<Enemy> inimigos = new ArrayList<>();
-        KirinDragon kirin = new KirinDragon();
-        inimigos.add(kirin);
+    public static void TextDungeon() {
 
-        ArrayList<Jogador> herois = new ArrayList<>();
-        Fairy fada =       new Fairy(100, "Fada");
-        Sasquatch pe = new Sasquatch(100, "Pe Grande");
-        Geni g =            new Geni(100, "Geni");
-        herois.add(fada);
-        herois.add(pe);
-        herois.add(g);
-
-        // ^^^ pré configuração ^^^
-        // texto e arte de intro
-
-        //(deixar tudo amarelo pra depois ver as cores)
+        Configuracao();
         System.out.println(Cores.AMARELO_intro);
-
-        //antes/entre as batalhas, gostaria que o texto viesse lento
-        //(uns 60 millis) para dar um contraste com a sensação de ação x calmaria.
+        Musica.loop("sound/landwithnodragons.wav");  //o tempo para fazer dramatização
+        espera(2000);
 
         Historia.placeholder();
-        TextDungeon.escrever(Historia.intro, 1);
-
-        TextDungeon.escrever("   Player 1, escolha seu herói: \n\n\n", 10);
-        for(int i = 0; i<herois.size(); i++){
-            System.out.printf((i+1)+") ");
-            TextDungeon.escrever(herois.get(i).nome, 10);
-            System.out.printf("\n");
-            TextDungeon.escrever(herois.get(i).sinopse, 10);
-        }
-        int n1 = opcao(1, herois.size());
-        Jogador P1 = herois.remove(n1 - 1); // o jogador vê 1, 2, 3...; a lista começa em 0
-
-        TextDungeon.escrever("\n   Player 2, escolha seu herói: \n\n\n", 10);
-        for(int i = 0; i<herois.size(); i++){
-            System.out.printf((i+1)+") ");
-            TextDungeon.escrever(herois.get(i).nome, 10);
-            System.out.printf("\n");
-            TextDungeon.escrever(herois.get(i).sinopse, 10);
-        }
-        int n2 = opcao(1, herois.size());
-        Jogador P2 = herois.remove(n2 - 1);
+        espera(1000);
+        TextDungeon.escrever(Historia.intro, 40);
+        espera(2000);
 
         TextDungeon.clean();
+        TextDungeon.screenhit2();
+        Historia.placeholder();
+
+        Selecao(); try{Thread.sleep(2000);}catch(Exception e){}
+        TextDungeon.clean();
+
+        //caminhos1
+
 
         Enemy Enemy1 = inimigos.remove(Jogo.criarNumeroAleatorio(inimigos.size()));
 
-        boolean Batalha = true;
-        boolean inicio = true;
+        TextDungeon.batalha(P1, P2, Enemy1); //1
 
-        //começar ost aqui e...
-        while(Batalha){
-            System.out.flush();
-            TextDungeon.clean();
-            if(inicio) {
-                Enemy1.Art(Cores.CIANO_BRILHANTE);
-                Enemy1.intro(); inicio = false;
-            } else {
-                Enemy1.Art(Cores.AMARELO_BRILHANTE);
-                //enemy state
-                switch (Jogo.criarNumeroAleatorio(2)){
-                    case 0:
-                        Enemy1.state1(); break;
-                    case 1:
-                        Enemy1.state2(); break;
-                    case 2:
-                        Enemy1.state3(); break;
-                }
-            }
+        TextDungeon.clean();
+        Musica.loop("sound/landwithnodragons.wav"); espera(2500);
 
-            P1.options();
-            n1 = opcao(1, 5);
-            switch (n1){
-                case 1:
-                    P1.habilidade1(Enemy1, P2);
-                    break;
-                case 2:
-                    P1.habilidade2(Enemy1, P2);
-                    break;
-            }
-
-            if(Enemy1.hp<=0){
-                //...
-                Enemy1.death();
-                Batalha = false;
-            }
-
-            P2.options();
-            n2 = opcao(1, 5);
-            switch (n2){
-                case 1:
-                    P2.habilidade1(Enemy1, P1); break;
-                case 2:
-                    P2.habilidade2(Enemy1, P1); break;
-            }
-
-            if(Enemy1.hp<=0){
-                //...
-                Enemy1.death();
-                Batalha = false;
-            }
-
-            //enemy atk
-            switch (Jogo.criarNumeroAleatorio(2)){
-                case 0:
-                    Enemy1.ATTACK1(P1, P2); break;
-                case 1:
-                    Enemy1.ATTACK2(P1, P2); break;
-                case 2:
-                    Enemy1.ATTACK3(P1, P2); break;
-            }
-
-            if(P1.hp<=0&&P2.hp<=0){
-                TextDungeon.GameOver();
-            }
-
-        }
+        //caminhos2
+        Historia.placeholder();
 
 
 
@@ -151,26 +56,14 @@ public class Main {
 
 
 
-
-
-
-
-
-        //Demo.Demo.demo(); //ainda to editando as coisas dentro do demo que é mais rapido,
-        //mas já já ponho o real inicio aqui (classe historia.art, .intro, e aí o menu de escolha de personagens.)
-
-        /*em algum lugar, vai ficar uma coisa tipo:
-        (dentro da função de batalha)
-
-        Text.TextDungeon.escrever(Enemies.Enemy.intro, Enemies.Enemy.drama);
-         */
-
-        System.out.printf("\n\n\nFim");
+        Boss BOSS = new Boss(666, "⛧ O DIABO ⛧", 30, 30);
+        //TextDungeon.batalha(P1, P2, BOSS);
+        System.out.printf("fim");
     }
 
     public static void main(String[] args) {
 
-        //Text.TextDungeon(); //pra provar que o console pane é apenas um capricho e o jogo é o mesmo sem ele
+        //TextDungeon(); //pra provar que o console pane é apenas um capricho e o jogo é o mesmo sem e
 
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("TextDungeon");
@@ -182,11 +75,60 @@ public class Main {
 
             new Thread(Main::TextDungeon).start();
         });
-
     }
 
-    /** Lê um número de min a max (inclusive). Repete até o jogador digitar algo válido. */
-    public static int opcao(int min, int max) {
+
+    public static void Configuracao(){
+        Robot rob = new Robot(40, "ROBÔ DAS RUÍNAS", 20, 0);
+        LavaGolem lav = new LavaGolem(30, "GOLEM DE LAVA", 20, 0);
+        Angel ang = new Angel(60, "✝ O ANJO ✝", 13, 0);
+        Slime sli = new Slime(40, "SLIME", 5, 0);
+        Succubus suc = new Succubus(30, "♥  A SUCCUBUS ♥", 12, 0);
+        inimigos.add(suc);
+        /*
+        inimigos.add(rob);
+        inimigos.add(lav);
+        inimigos.add(ang);
+        inimigos.add(sli);
+        */
+
+        Fairy fada =       new Fairy(26, "Fada ♠", 3, 0); //botei 40 so pra vizualizar no cel
+        Werewolf lobi = new Werewolf(60, "Werewolf ♦", 8, 0); //mas tb nem sei se 100 é definitivo
+        Mermaid m =            new Mermaid(38, "Tritão ♥", 2, 0);
+        Gnome d = new Gnome(30, "Druida ♣", 4, 0);
+        herois.add(fada);
+        herois.add(lobi);
+        herois.add(m);
+        herois.add(d);
+    }
+
+    public static void Selecao(){
+        TextDungeon.escrever("             Player 1, escolha seu herói: \n\n\n", 40);
+        for(int i = 0; i<herois.size(); i++){
+            System.out.printf("  "+(i+1)+") ");
+            TextDungeon.escrever(herois.get(i).cor+herois.get(i).nome+Cores.AMARELO_intro, 10);
+            System.out.printf("\n\n");
+
+            TextDungeon.escrever(herois.get(i).sinopse, 5);
+        }
+        int n1 = opcao(1, herois.size());
+        P1 = herois.remove(n1 - 1);
+
+        TextDungeon.clean();
+        Historia.placeholder();
+
+        TextDungeon.escrever("\n             Player 2, escolha seu herói: \n\n\n", 40);
+        for(int i = 0; i<herois.size(); i++){
+            System.out.printf((i+1)+") ");
+            TextDungeon.escrever(herois.get(i).cor+herois.get(i).nome+Cores.AMARELO_intro, 10);
+            System.out.printf("\n\n");
+            TextDungeon.escrever(herois.get(i).sinopse, 5);
+        }
+        int n2 = opcao(1, herois.size());
+        P2 = herois.remove(n2 - 1);
+    }
+
+    public static int opcao(int min, int max) { /** Lê um número de min a max (inclusive). Repete até o jogador digitar algo válido. */
         if (sc == null) sc = new Scanner(System.in);   // criado só no primeiro uso
         while (true) {
             String linha = sc.nextLine().trim();
@@ -199,6 +141,10 @@ public class Main {
             } catch (NumberFormatException e) { }
             System.out.println("Escolha uma das opções! (de " + min + " a " + max + ".)");
         }
+    }
+
+    public static void espera(long m){
+        try{Thread.sleep(2000);}catch(Exception e){}
     }
 
 

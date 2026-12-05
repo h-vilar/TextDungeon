@@ -7,9 +7,9 @@ import java.awt.geom.Rectangle2D;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-
+//1026-1071 (tamanho da fonte)
 /**
- * Text.ConsolePane: um "console falso" dentro de uma janela Swing.
+ * ConsolePane: um "console falso" dentro de uma janela Swing.
  *
  * <p>A ideia geral: o seu jogo continua usando System.out.println / System.out.print e
  * Scanner(System.in) normalmente, como se estivesse no console do IntelliJ. Esta classe
@@ -148,6 +148,10 @@ public class ConsolePane extends JPanel {
     public ConsolePane() {
         super(new BorderLayout());
 
+        // --- troca o "kit de edição" do painel para permitir quebrar linhas longas sem espaços ---
+        // (veja a classe QuebraDeLinhaKit; precisa vir ANTES de qualquer texto ser escrito)
+        textPane.setEditorKit(new QuebraDeLinhaKit());
+
         // --- painel de texto: preto, não editável, com a fonte escolhida ---
         textPane.setEditable(false);
         textPane.setBackground(Color.BLACK);
@@ -228,7 +232,7 @@ public class ConsolePane extends JPanel {
 
     /**
      * Chamado pelo Swing quando este painel é colocado dentro de uma janela de verdade (ou
-     * seja, depois do frame.add(new Text.ConsolePane()) ou frame.setContentPane(...)).
+     * seja, depois do frame.add(new ConsolePane()) ou frame.setContentPane(...)).
      *
      * <p>Aproveitamos para pintar de preto a JANELA e o painel de conteúdo dela. Isso evita
      * um clarão branco quando você redimensiona a janela: durante o arrasto, o Swing mostra
@@ -442,6 +446,76 @@ public class ConsolePane extends JPanel {
     }
 
     // ------------------------------------------------------------------------------------
+    // QUEBRA DE LINHA PARA TEXTO SEM ESPAÇOS (efeito tsunami)
+    // ------------------------------------------------------------------------------------
+
+    /**
+     * "Kit de edição" do painel de texto: o conjunto de regras que o Swing usa para montar e
+     * desenhar o texto. A única mudança em relação ao padrão (StyledEditorKit) é uma:
+     * permitir que uma sequência longa de caracteres SEM ESPAÇOS seja quebrada em qualquer
+     * ponto, como faz um terminal de verdade.
+     *
+     * <p>O problema que isso resolve: o Swing normalmente só quebra a linha em espaços (ou
+     * entre trechos de cores diferentes). A onda do tsunami da Succubus é uma string de ~80
+     * caracteres sem nenhum espaço, repetida 200 vezes e sempre da MESMA cor. Para o Swing,
+     * isso era uma única "palavra" de milhares de caracteres, que ele se recusava a partir:
+     * em vez de quebrar na largura da janela, ele alargava o parágrafo inteiro, e você via
+     * uma linha só, que saía da tela pela direita. (No tsunami do Demo isso não acontecia
+     * porque ele alternava as cores, e cada troca de cor cria um ponto onde o Swing aceita
+     * quebrar.)</p>
+     *
+     * <p>Textos normais, com espaços, continuam quebrando nas palavras como antes: o Swing
+     * ainda prefere quebrar em espaços e só quebra no meio de uma palavra quando ela não
+     * cabe numa linha inteira.</p>
+     */
+    private static class QuebraDeLinhaKit extends StyledEditorKit {
+
+        /** A "fábrica" que cria cada pedaço visual do texto (parágrafo, trecho colorido...). */
+        private final ViewFactory fabrica = new ViewFactory() {
+            /**
+             * Para cada elemento do documento, devolve o objeto que o desenha. Só os trechos
+             * de texto ("content") são trocados pela nossa versão; todo o resto (parágrafos,
+             * seção...) vem da fábrica padrão do Swing, sem alteração.
+             */
+            @Override
+            public View create(Element elem) {
+                if (AbstractDocument.ContentElementName.equals(elem.getName())) {
+                    return new TrechoQuebravel(elem);
+                }
+                return new StyledEditorKit().getViewFactory().create(elem);
+            }
+        };
+
+        /** Diz ao Swing para usar a nossa fábrica em vez da padrão. */
+        @Override
+        public ViewFactory getViewFactory() {
+            return fabrica;
+        }
+    }
+
+    /**
+     * Um trecho de texto com um mesmo estilo (mesma cor/negrito), na tela.
+     *
+     * <p>Todo trecho informa ao Swing a sua "largura mínima": o quanto ele precisa de espaço
+     * horizontal no mínimo, sem quebrar. No padrão, é a largura da maior palavra do trecho; para
+     * uma onda de 10 mil caracteres sem espaço, são milhares de pixels, e o parágrafo era
+     * alargado até esse tamanho (por isso a linha única que fugia pela direita). Aqui dizemos
+     * que a largura mínima é ZERO, então o parágrafo pode ter a largura da janela, e o Swing
+     * quebra o trecho onde a linha acaba.</p>
+     */
+    private static class TrechoQuebravel extends LabelView {
+        TrechoQuebravel(Element elem) {
+            super(elem);
+        }
+
+        /** Largura mínima zero no eixo horizontal (X); na vertical (Y) o padrão é mantido. */
+        @Override
+        public float getMinimumSpan(int axis) {
+            return axis == View.X_AXIS ? 0 : super.getMinimumSpan(axis);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------
     // BARRA DE ROLAGEM
     // ------------------------------------------------------------------------------------
 
@@ -595,6 +669,36 @@ public class ConsolePane extends JPanel {
         int cursorPos = 0;
 
         /**
+         * Tamanho máximo (em caracteres) de um "trecho" de texto no documento. O Swing junta
+         * automaticamente tudo que é escrito em sequência com o mesmo estilo num trecho só. Se
+         * o jogo imprime milhares de caracteres iguais (a onda do tsunami), vira UM trecho
+         * gigante, e o Swing gasta tempo demais para recalcular as quebras de linha dele a
+         * cada pedaço novo (a animação perdia fluidez). Por isso cortamos o trecho quando passa
+         * deste tamanho. O valor é pequeno de propósito, mas não minúsculo: o efeito de
+         * "máquina de escrever" imprime 1 caractere por vez, e o trecho só é cortado depois que
+         * junta uns 120 caracteres, em vez de criar um trecho por letra.
+         */
+        private static final int TAMANHO_MAX_TRECHO = 120;
+
+        /** Marca invisível que alterna entre 0 e 1 para forçar o Swing a começar um trecho novo. */
+        private int paridade = 0;
+
+        /** Quantos caracteres já foram escritos no trecho atual (desde a última virada de paridade). */
+        private int tamanhoTrechoAtual = 0;
+
+        /**
+         * Devolve uma cópia do estilo atual com a marca invisível de paridade. Dois textos
+         * seguidos com a MESMA paridade e o mesmo estilo continuam sendo unidos num trecho só;
+         * quando a paridade vira, o Swing é obrigado a começar um trecho novo. A marca não
+         * muda nada na aparência (o Swing ignora atributos que não conhece).
+         */
+        private AttributeSet comParidade(AttributeSet a) {
+            SimpleAttributeSet copia = new SimpleAttributeSet(a);
+            copia.addAttribute("ConsolePane.trecho", paridade);
+            return copia;
+        }
+
+        /**
          * Processa um pedaço de texto: separa o que é texto comum do que é código ANSI,
          * escreve o texto no documento e aplica os códigos de cor ao estilo atual (attrs).
          *
@@ -672,8 +776,9 @@ public class ConsolePane extends JPanel {
                         i++;
                     } else if (c == '\n') {
                         int at = Math.min(cursorPos, doc.getLength());
-                        doc.insertString(at, "\n", a);
+                        doc.insertString(at, "\n", comParidade(a));
                         cursorPos = at + 1;
+                        tamanhoTrechoAtual = 0;   // depois de uma quebra de linha começa um parágrafo novo
                         i++;
                     } else {
                         // pega o trecho de texto comum até o próximo '\r' ou '\n'
@@ -681,8 +786,14 @@ public class ConsolePane extends JPanel {
                         while (end < s.length() && s.charAt(end) != '\r' && s.charAt(end) != '\n') end++;
                         String run = s.substring(i, end);
                         if (cursorPos >= doc.getLength()) {
-                            // caso comum: cursor no fim, só acrescenta
-                            doc.insertString(doc.getLength(), run, a);
+                            // caso comum: cursor no fim, só acrescenta.
+                            // Se o trecho atual já está grande, vira a paridade: o Swing começa um trecho novo.
+                            if (tamanhoTrechoAtual > 0 && tamanhoTrechoAtual + run.length() > TAMANHO_MAX_TRECHO) {
+                                paridade ^= 1;
+                                tamanhoTrechoAtual = 0;
+                            }
+                            doc.insertString(doc.getLength(), run, comParidade(a));
+                            tamanhoTrechoAtual += run.length();
                             cursorPos = doc.getLength();
                         } else {
                             // cursor no meio da linha: sobrescreve o que já existia
@@ -691,7 +802,7 @@ public class ConsolePane extends JPanel {
                             int nlIdx = existing.indexOf('\n');
                             int ow = (nlIdx < 0) ? existing.length() : nlIdx;
                             if (ow > 0) doc.remove(cursorPos, ow);
-                            doc.insertString(cursorPos, run, a);
+                            doc.insertString(cursorPos, run, comParidade(a));
                             cursorPos += run.length();
                         }
                         i = end;
@@ -714,7 +825,7 @@ public class ConsolePane extends JPanel {
          * Trata o código ESC[nJ ("Erase in Display", apagar a tela). O número n diz o quê apagar:
          * <ul>
          *   <li>2 (ou 3): apaga TUDO e o cursor de escrita volta ao começo. É o ESC[2J que o
-         *       Demo.Demo manda a cada volta do laço para "limpar a tela";</li>
+         *       Demo manda a cada volta do laço para "limpar a tela";</li>
          *   <li>0 (ou vazio): apaga do cursor de escrita até o fim do texto;</li>
          *   <li>1: apaga do começo do texto até o cursor de escrita.</li>
          * </ul>
@@ -739,6 +850,7 @@ public class ConsolePane extends JPanel {
                 if (n == 2 || n == 3) {
                     doc.remove(0, len);
                     cursorPos = 0;
+                    tamanhoTrechoAtual = 0;
                 } else if (n == 0) {
                     doc.remove(pos, len - pos);
                     cursorPos = pos;
@@ -856,7 +968,7 @@ public class ConsolePane extends JPanel {
      *   <li>último recurso: a fonte genérica Monospaced (o braille pode virar quadrado).</li>
      * </ol>
      * O resultado fica guardado em FONTE_CACHE, então a busca só acontece uma vez. Os avisos
-     * "[Text.ConsolePane] ..." aparecem no console do IntelliJ e dizem qual fonte foi usada.
+     * "[ConsolePane] ..." aparecem no console do IntelliJ e dizem qual fonte foi usada.
      */
     private static Font carregarFonte() {
         if (FONTE_CACHE != null) return FONTE_CACHE;
@@ -876,7 +988,7 @@ public class ConsolePane extends JPanel {
                 Font f = tentarCarregar(is.readAllBytes(), "classpath:" + p);
                 if (f != null) return FONTE_CACHE = f;
             } catch (Exception e) {
-                System.err.println("[Text.ConsolePane] Erro lendo " + p + ": " + e.getMessage());
+                System.err.println("[ConsolePane] Erro lendo " + p + ": " + e.getMessage());
             }
         }
 
@@ -893,12 +1005,12 @@ public class ConsolePane extends JPanel {
                         "disco:" + f.getAbsolutePath());
                 if (fonte != null) return FONTE_CACHE = fonte;
             } catch (Exception e) {
-                System.err.println("[Text.ConsolePane] Erro lendo " + p + ": " + e.getMessage());
+                System.err.println("[ConsolePane] Erro lendo " + p + ": " + e.getMessage());
             }
         }
 
         // 3) Famílias instaladas no sistema que REALMENTE têm o glifo braille
-        System.err.println("[Text.ConsolePane] Nenhum .ttf com braille encontrado. Procurando fontes instaladas...");
+        System.err.println("[ConsolePane] Nenhum .ttf com braille encontrado. Procurando fontes instaladas...");
         String escolhida = null;
         for (String fam : GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()) {
             // fontes lógicas dependem de fallback; só queremos fontes físicas
@@ -910,12 +1022,12 @@ public class ConsolePane extends JPanel {
             if (minusc.contains("mono") || minusc.contains("cascadia")) { escolhida = fam; break; }
         }
         if (escolhida != null) {
-            System.err.println("[Text.ConsolePane] Usando fonte instalada: " + escolhida);
-            return FONTE_CACHE = new Font(escolhida, Font.PLAIN, 16);
+            System.err.println("[ConsolePane] Usando fonte instalada: " + escolhida);
+            return FONTE_CACHE = new Font(escolhida, Font.PLAIN, 13);
         }
 
-        System.err.println("[Text.ConsolePane] AVISO: nenhuma fonte com braille. Braille aparecerá como quadrados.");
-        return FONTE_CACHE = new Font(Font.MONOSPACED, Font.PLAIN, 16);
+        System.err.println("[ConsolePane] AVISO: nenhuma fonte com braille. Braille aparecerá como quadrados.");
+        return FONTE_CACHE = new Font(Font.MONOSPACED, Font.PLAIN, 13);
     }
 
     /**
@@ -937,7 +1049,7 @@ public class ConsolePane extends JPanel {
             try {
                 base = Font.createFont(Font.TYPE1_FONT, new java.io.ByteArrayInputStream(bytes));
             } catch (FontFormatException | IOException e2) {
-                System.err.println("[Text.ConsolePane] " + origem + " não é fonte válida: " + e2.getMessage());
+                System.err.println("[ConsolePane] " + origem + " não é fonte válida: " + e2.getMessage());
                 return null;
             }
         }
@@ -947,16 +1059,16 @@ public class ConsolePane extends JPanel {
 
         // Só aceita a fonte se ela REALMENTE tiver o glifo braille
         boolean temBraille = base.canDisplay('\u283F');
-        System.err.println("[Text.ConsolePane] Carregada: " + origem +
+        System.err.println("[ConsolePane] Carregada: " + origem +
                 " | family=" + base.getFamily() +
                 " | canDisplay(braille)=" + temBraille);
 
         if (!temBraille) {
-            System.err.println("[Text.ConsolePane]   sem braille, ignorando " + origem);
+            System.err.println("[ConsolePane]   sem braille, ignorando " + origem);
             return null;
         }
 
-        return base.deriveFont(Font.PLAIN, 16f);
+        return base.deriveFont(Font.PLAIN, 13f);
     }
 
     /**
@@ -965,11 +1077,11 @@ public class ConsolePane extends JPanel {
      */
     private static Font processarFonte(Font base, String origem) {
         if (!base.canDisplay('\u283F')) {
-            System.err.println("[Text.ConsolePane] " + origem + " carregou mas NAO tem glifo braille (family=" + base.getFamily() + ")");
+            System.err.println("[ConsolePane] " + origem + " carregou mas NAO tem glifo braille (family=" + base.getFamily() + ")");
             return null;
         }
         GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(base);
-        System.err.println("[Text.ConsolePane] OK: " + origem + " (family=" + base.getFamily() + ")");
+        System.err.println("[ConsolePane] OK: " + origem + " (family=" + base.getFamily() + ")");
         return base.deriveFont(Font.PLAIN, 16f);
     }
 }

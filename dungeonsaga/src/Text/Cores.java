@@ -1,7 +1,13 @@
 package Text;
 
-public class Cores { //por organização
+public class Cores {
 
+    public static final String VERDE_LIMAO = "\u001B[38;5;154m";
+    public static final String VERDE_LIMAO_BRILHANTE = "\u001B[38;2;175;255;0m";
+    public static final String VERDE_AGUA = "\u001B[38;5;49m";
+    public static final String VERDE_AGUA_BRILHANTE = "\u001B[38;2;0;255;160m";
+    public static final String LARANJA_AVERMELHADO = "\u001B[38;5;202m";
+    public static final String LARANJA_avBRILHANTE = "\u001B[38;2;255;120;50m";
     public static final String AMARELO_intro = "\u001B[38;2;255;180;84m";
     public static final String VERMELHO = "\u001B[31m";
     public static final String LARANJA = "\u001B[38;5;208m";

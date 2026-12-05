@@ -4,10 +4,13 @@ import Enemies.Enemy;
 
 public abstract class Jogador {
 
-    int maxhp;
+    public int DEF;
+    public int DANO;
+    public int maxhp;
     public int hp;
     public String sinopse;
     public String nome;
+    public String cor;
     //escolhe o personagem de
     //cada jogador, onde idPersonagem indica o id do personagem. Se um
     //personagem já foi escolhido, os outros jogadores não podem escolher
@@ -20,11 +23,8 @@ public abstract class Jogador {
     public abstract void habilidade2(Enemy enemy, Jogador aliado);
     public abstract void habilidade3(Enemy enemy, Jogador aliado);
     public abstract void habilidade4(Enemy enemy, Jogador aliado);
-    public abstract void habilidade5(Enemy enemy, Jogador aliado);
 
-
-
-
+    public abstract void mini();
 
 
 
