@@ -14,7 +14,7 @@ public class Mermaid extends Jogador {
         this.hp = maxhp;
         this.cor = Cores.AZUL_BRILHANTE;
         sinopse = "Ser da mitologia europeia, o Tritão domina os mares e as criaturas marinhas. Pode sobreviver a situações difíceis" +
-                " com suas vantagens corporais e até mágicas, porém pouco se sabe sobre seus poderes... \n\n";
+                " com suas vantagens corporais e até mágicas: A força do Tritão aumenta inversamente a sua energia vital. \n\n";
 
     }
 
@@ -88,25 +88,24 @@ public class Mermaid extends Jogador {
     
     public void mini(){
         System.out.println(cor);
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⢀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⢀⠀⠀⠀⠀⠀⠀⠀⢀⠑⠤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢆⡭⠎⠆⠀⠀⠀⠀⠠⠈⠀⠀⠀⠀⠀⠀⣠⡖⠁⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡵⣨⠷⢤⢒⡳⢌⡀⠀⠀⠀⠀⠀⢀⣼⢷⠁⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠘⡏⣜⠂⡼⢱⠊⠝⡲⢆⣼⠀⣲⣼⢯⠏⣤⣤⢦⡴⠖⠁");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⠱⠢⢉⡤⢳⢜⣣⠁⠀⠹⣎⢼⡁⣿⡞⢃⣾⣟⡞⠋⠁⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⢲⠱⠁⠀⠈⠘⣧⠊⡤⠀⠀⠀⢸⣚⣼⠷⢡⣟⡿⠊⠁⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⠦⠉⠀⠀⢀⡴⣍⢦⡹⣜⣧⠀⠀⢞⠰⣯⠁⣾⢯⠧⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠚⠅⠀⠀⢀⡴⣯⣟⣾⣻⡇⣿⢾⡅⠀⠀⢾⠃⣸⣟⠀⠀⠂⠐⠀⠄⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠈⠀⠀⠀⢠⡾⣽⣳⣟⡾⠧⡙⣾⣻⠀⠀⠀⠨⢁⠼⠁⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠠⠈⠀⠀⠀⠀⢀⣯⣟⣷⣻⠾⡉⠆⠱⣯⢛⠀⠀⠀⠐⡀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⣠⣄⣠⠄⠁⠀⠀⠀⠀⠀⠀⠀⣼⣻⢾⡽⢃⠐⠀⡽⠁⠀⠀⠀⠀⠐⠨⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠞⣠⠖⢹⡀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣹⣯⠗⡠⠀⠈⠀⠀⠀⠀⠀⠀⢈⠰⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⣨⠞⡡⠖⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⣻⢷⣯⡓⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢎⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣟⡾⣥⠃⡀⠀⠀⠀⠀⠀⠀⠠⢐⢢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⢧⣣⠐⡄⢀⠀⡀⢄⠠⣁⢎⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⢽⣶⣜⣢⡱⣌⢦⣱⠜⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠙⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⢀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⢀⠀⠀⠀⠀⠀⠀⠀⢀⠑⠤⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢆⡭⠎⠆⠀⠀⠀⠀⠠⠈⠀⠀⠀⠀⠀⠀⣠⡖⠁⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡵⣨⠷⢤⢒⡳⢌⡀⠀⠀⠀⠀⠀⢀⣼⢷⠁⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠘⡏⣜⠂⡼⢱⠊⠝⡲⢆⣼⠀⣲⣼⢯⠏⣤⣤⢦⡴⠖⠁");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡴⠱⠢⢉⡤⢳⢜⣣⠁⠀⠹⣎⢼⡁⣿⡞⢃⣾⣟⡞⠋⠁⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⢲⠱⠁⠀⠈⠘⣧⠊⡤⠀⠀⠀⢸⣚⣼⠷⢡⣟⡿⠊⠁⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡜⠦⠉⠀⠀⢀⡴⣍⢦⡹⣜⣧⠀⠀⢞⠰⣯⠁⣾⢯⠧⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠚⠅⠀⠀⢀⡴⣯⣟⣾⣻⡇⣿⢾⡅⠀⠀⢾⠃⣸⣟⠀⠀⠂⠐⠀⠄⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠈⠀⠀⠀⢠⡾⣽⣳⣟⡾⠧⡙⣾⣻⠀⠀⠀⠨⢁⠼⠁⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠠⠈⠀⠀⠀⠀⢀⣯⣟⣷⣻⠾⡉⠆⠱⣯⢛⠀⠀⠀⠐⡀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⣠⣄⣠⠄⠁⠀⠀⠀⠀⠀⠀⠀⣼⣻⢾⡽⢃⠐⠀⡽⠁⠀⠀⠀⠀⠐⠨⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠞⣠⠖⢹⡀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣹⣯⠗⡠⠀⠈⠀⠀⠀⠀⠀⠀⢈⠰⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⣨⠞⡡⠖⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⣻⢷⣯⡓⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢎⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣟⡾⣥⠃⡀⠀⠀⠀⠀⠀⠀⠠⢐⢢⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⢧⣣⠐⡄⢀⠀⡀⢄⠠⣁⢎⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠻⢽⣶⣜⣢⡱⣌⢦⣱⠜⠊⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠙⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
     }
 
 }

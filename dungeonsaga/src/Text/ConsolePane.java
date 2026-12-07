@@ -82,7 +82,7 @@ public class ConsolePane extends JPanel {
 
     /**
      * Fila de texto que o jogo já imprimiu mas que a tela ainda não processou.
-     * É escrita pela thread do jogo e lida pela thread da interface, por isso todo acesso a
+     * É escrita pela thread do jogo e lida pela thread da interface, por isso tod0 acesso a
      * ela é feito dentro de synchronized (filaSaida) { ... }.
      */
     private final StringBuilder filaSaida = new StringBuilder();
@@ -109,7 +109,7 @@ public class ConsolePane extends JPanel {
 
     /**
      * Folga (em linhas) antes de apagar. Se apagássemos a cada linha nova, o programa gastaria
-     * tempo apagando o tempo todo. Em vez disso deixamos o excesso crescer até esta folga e
+     * tempo apagando o tempo tod0. Em vez disso deixamos o excesso crescer até esta folga e
      * apagamos de uma vez. Resultado: sobram entre LINHAS_EXTRAS_MANTIDAS e
      * LINHAS_EXTRAS_MANTIDAS + esta folga linhas acima da janela.
      */
@@ -374,7 +374,7 @@ public class ConsolePane extends JPanel {
      * abaixo do corte (o começo de uma linha visual, então as linhas que sobram continuam
      * quebradas exatamente igual).</p>
      *
-     * <p>Por que não usar o método pronto viewToModel2D(ponto)? Porque ele depende do
+     * <p>Por que não usar o métod0 pronto viewToModel2D(ponto)? Porque ele depende do
      * tamanho ATUAL do componente na tela, que o Swing só atualiza um pouco depois de o texto
      * crescer. Com o tamanho desatualizado ele responde "fim do documento" e apagaria TUDO
      * (testei e aconteceu). Já modelToView2D(posição) usa o layout do texto, que está sempre

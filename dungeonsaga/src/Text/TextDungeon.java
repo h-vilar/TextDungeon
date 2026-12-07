@@ -11,7 +11,7 @@ public class TextDungeon implements Jogo {
 
     static int round = 1;
     public static void batalha(Jogador P1, Jogador P2, Enemy Enemy){
-        Musica.loop("sound/mortviafountain.wav");
+        
         boolean inicio = true;
         boolean batalha = true;
         while(batalha){
@@ -20,7 +20,7 @@ public class TextDungeon implements Jogo {
             if(P2.DEF!=0) P2.DEF=0; //elas tem que voltar pro 0 dps do ataque.
 
             TextDungeon.clean();
-            hpbars(P1, P2);
+            hpbars(P1, P2); //hp dos herois sempre no topo
             
             if(inicio) {
                 Enemy.Art();
@@ -33,10 +33,10 @@ public class TextDungeon implements Jogo {
                 }
             }
 
-            enemyhpbar(Enemy);
+            enemyhpbar(Enemy); //hp do inimigo sempre atualizada
 
             P1.options();
-            int n1 = Main.opcao(1, 5);
+            int n1 = Main.opcao(1, 4);
             switch (n1){
                 case 1: P1.habilidade1(Enemy, P2);break;
                 case 2: P1.habilidade2(Enemy, P2);break;
@@ -44,7 +44,8 @@ public class TextDungeon implements Jogo {
                 case 4: P1.habilidade4(Enemy, P2);break;
             }
             
-            if(Enemy.hp<=0){ Enemy.death(); return; }
+            if(Enemy.hp<=0){ Enemy.death(); return; } //verifica se inimigo morreu
+
             switch(Enemy.state){
                 case 1: Enemy.state1(); break;
                 case 2: Enemy.state2();break;
@@ -54,7 +55,7 @@ public class TextDungeon implements Jogo {
             enemyhpbar(Enemy);
 
             P2.options(); //botei p1 options aqui só pq n escrevi ainda a de nenhum outro heroi e quero vizualizar.
-            int n2 = Main.opcao(1, 5);
+            int n2 = Main.opcao(1, 4);
             switch (n2){
                 case 1: P2.habilidade1(Enemy, P1); break;
                 case 2: P2.habilidade2(Enemy, P1); break;
@@ -62,7 +63,8 @@ public class TextDungeon implements Jogo {
                 case 4: P2.habilidade4(Enemy, P1); break;
             }
 
-            if(Enemy.hp<=0){ Enemy.death(); return; }
+            if(Enemy.hp<=0){ Enemy.death(); return; } //verifica se inimigo morreu
+
             switch (Enemy.state){
                 case 1: Enemy.ATTACK1(P1, P2); Enemy.state = 2; break;
                 case 2: Enemy.ATTACK2(P1, P2); Enemy.state = 1; break;
@@ -72,12 +74,12 @@ public class TextDungeon implements Jogo {
             if(P1.DEF>0){P1.hp=1;}
             if(P2.DEF>0){P2.hp=1;}
 
-            if(P1.hp<=0||P2.hp<=0){
+            if(P1.hp<=0||P2.hp<=0){ //verifica se algum heroi morreu
                 Historia.GameOver();
                 batalha = false; //so pro intellij parar de reclamar
             }
 
-            round++;
+            round++; // conta qual ciclo do loop de batalha estamos (sempre começa no 1)
         }
     }
 
@@ -115,15 +117,15 @@ public class TextDungeon implements Jogo {
         if(enemy.hp>enemy.maxhp) { enemy.hp=enemy.maxhp; }
 
         System.out.printf("\n\n");
-        System.out.printf(Cores.MAGENTA_BRILHANTE);
+        System.out.printf(enemy.cor);
         for(int k = 0; k<enemy.hp; k++){
-            try{Thread.sleep(10);}catch(Exception e){}
+            try{Thread.sleep(15);}catch(Exception e){}
             System.out.printf("\r  %s %d/%d ", enemy.nome, k+1, enemy.maxhp);
             //System.out.printf("\r                     ");
         }
         System.out.printf("░▒▓");
         for(int k = 0; k<enemy.hp; k++){
-            try{Thread.sleep(10);}catch(Exception e){}
+            try{Thread.sleep(30);}catch(Exception e){}
             System.out.printf("█");
         }
         System.out.printf("▓▒░");
@@ -172,7 +174,8 @@ public class TextDungeon implements Jogo {
     }
 
     public static void screenhit2(){
-        Musica.efeito("sound/click.wav"); //algum outro..?
+        espera(1000);
+        Musica.efeito("sound/slash.wav"); //algum outro..?
         System.out.flush();
         System.out.printf(Cores.RESET);
         for (int i = 0; i < 100; i++) {
@@ -181,6 +184,11 @@ public class TextDungeon implements Jogo {
         }
         System.out.printf(Cores.RESET);
         clean();
+        espera(1000);
+    }
+
+    public static void espera(long millis){
+        try{Thread.sleep(millis);}catch(Exception e){}
     }
 
 
@@ -227,8 +235,5 @@ public class TextDungeon implements Jogo {
     public boolean jogoAcabou() {
         return false;
     }
-
-    //ughhhhhh.
-    void pontuacao(){}
 
 }

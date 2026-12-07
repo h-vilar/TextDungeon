@@ -35,7 +35,7 @@ public class Gnome extends Jogador {
 
     public void options() {
         System.out.println(Cores.RESET+Cores.FUNDO_VERDE);
-        System.out.printf("Insira o número: O que a Druida fará?\n");
+        System.out.printf("Insira o número: O que a Gnoma fará?\n");
         System.out.println("   1. Raio de trovão");
         System.out.println("   2. Bola de Fogo");
         System.out.println("   3. Baque direto com cajado");
@@ -44,21 +44,21 @@ public class Gnome extends Jogador {
     
     public void mini(){
         System.out.println(cor);
-        System.out.println("⠀⠀⠀⣤⣘⡤⠗⢮⣰⡌⠀⠀⠀⠀⠀⠀⠀⠀⠀⠤⢀⠲⠄⢲⡖⠢⠄⡀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⢀⡴⢟⣸⠾⣮⡱⢣⠌⠀⠠⠀⠀⠀⠀⠀⠀⢐⠊⣴⢎⣹⢏⡲⢦⠜⠤⠀⠀⠀");
-        System.out.println("⠀⠀⠁⢾⡤⠿⣷⡟⢉⣷⠈⡀⠄⣀⣤⣤⡤⡀⢊⡍⢺⠄⣿⡙⠺⣽⠊⢧⡘⠄⡀⠀");
-        System.out.println("⠀⠀⠠⢌⠛⢦⢼⡟⡺⡁⡁⣄⡾⠿⣿⠯⣄⣼⡆⢁⠊⣶⠋⢾⣳⠏⣽⡁⡘⠀⠀⠀");
-        System.out.println("⠀⠀⢀⠈⠂⢸⡆⣿⠀⠀⠀⠀⠀⣾⣿⣿⣖⣾⣿⡈⠢⡑⣹⢺⢖⣋⠂⢴⡁⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠂⠀⠃⢽⣇⠀⠀⠀⠀⣼⣿⣿⡿⣿⣿⣿⣶⢠⣭⢼⡨⠍⢡⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠘⢾⣧⢰⣤⣾⣿⡇⢂⠁⣿⣿⣿⣿⣿⣿⠀⠐⡐⢀⠂⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣾⣿⣿⣿⣇⡄⣮⣿⠟⣿⣿⣿⣿⠀⠉⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣹⣿⢻⢻⣿⣇⠈⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⡿⠁⣿⢺⢸⠅⣿⣷⡀⠈⢿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡏⠀⠀⣿⠘⠈⡖⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⣳⡀⢰⡟⢀⠀⢇⢹⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢹⡅⢾⣏⠀⡇⠈⠆⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠘⣧⣿⢆⡃⠼⠀⢸⢸⣿⣿⣧⡄⠀⢀⣠⡀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⣀⠀⠠⢀⣼⣤⣿⠋⡴⢡⠘⢣⠄⠣⡹⣿⣿⣿⣷⣾⣥⡄⡠⠄⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠒⠨⠍⠛⠟⠻⠟⡷⢿⣧⡼⣧⣤⣹⣤⣵⢯⣿⠿⠿⠻⠿⠛⠃⠗⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⣤⣘⡤⠗⢮⣰⡌⠀⠀⠀⠀⠀⠀⠀⠀⠀⠤⢀⠲⠄⢲⡖⠢⠄⡀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⢀⡴⢟⣸⠾⣮⡱⢣⠌⠀⠠⠀⠀⠀⠀⠀⠀⢐⠊⣴⢎⣹⢏⡲⢦⠜⠤⠀⠀⠀");
+        System.out.println("          ⠀⠀⠁⢾⡤⠿⣷⡟⢉⣷⠈⡀⠄⣀⣤⣤⡤⡀⢊⡍⢺⠄⣿⡙⠺⣽⠊⢧⡘⠄⡀⠀");
+        System.out.println("          ⠀⠀⠠⢌⠛⢦⢼⡟⡺⡁⡁⣄⡾⠿⣿⠯⣄⣼⡆⢁⠊⣶⠋⢾⣳⠏⣽⡁⡘⠀⠀⠀");
+        System.out.println("          ⠀⠀⢀⠈⠂⢸⡆⣿⠀⠀⠀⠀⠀⣾⣿⣿⣖⣾⣿⡈⠢⡑⣹⢺⢖⣋⠂⢴⡁⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠂⠀⠃⢽⣇⠀⠀⠀⠀⣼⣿⣿⡿⣿⣿⣿⣶⢠⣭⢼⡨⠍⢡⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠘⢾⣧⢰⣤⣾⣿⡇⢂⠁⣿⣿⣿⣿⣿⣿⠀⠐⡐⢀⠂⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⢿⣿⣾⣿⣿⣿⣇⡄⣮⣿⠟⣿⣿⣿⣿⠀⠉⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⣿⣹⣿⢻⢻⣿⣇⠈⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⡿⠁⣿⢺⢸⠅⣿⣷⡀⠈⢿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡏⠀⠀⣿⠘⠈⡖⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⣳⡀⢰⡟⢀⠀⢇⢹⣿⣿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢹⡅⢾⣏⠀⡇⠈⠆⣿⣿⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠘⣧⣿⢆⡃⠼⠀⢸⢸⣿⣿⣧⡄⠀⢀⣠⡀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⣀⠀⠠⢀⣼⣤⣿⠋⡴⢡⠘⢣⠄⠣⡹⣿⣿⣿⣷⣾⣥⡄⡠⠄⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠒⠨⠍⠛⠟⠻⠟⡷⢿⣧⡼⣧⣤⣹⣤⣵⢯⣿⠿⠿⠻⠿⠛⠃⠗⠀⠀⠀");
     }
 }

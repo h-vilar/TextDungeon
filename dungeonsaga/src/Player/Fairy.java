@@ -15,20 +15,7 @@ public class Fairy extends Jogador {
         this.maxhp = maxhp;
         this.hp = maxhp;
         sinopse = "Uma alada e delicada criatura da floresta mágica, a Fada não é muito forte... porém tem um" +
-                " ótimo alcance contra qualquer inimigo e incríveis poderes de cura.\n\n";
-
-    }
-
-    //mét0dos para reescrever a regra a
-    //ser aplicada para o Player.Jogador em questão.
-    void adicionaRegra(){
-
-    }
-    void modificaRegra() {
-
-    }
-    void sorteiaRegra(){
-
+                " ótimo alcance contra qualquer inimigo e incríveis poderes de cura. A fada se regenera um pouco a cada round.\n\n";
     }
 
     @Override
@@ -41,7 +28,6 @@ public class Fairy extends Jogador {
         Musica.efeito("sound/enchant.wav");
         System.out.printf("\n\n");
         TextDungeon.piscar(Cores.VERDE_BRILHANTE+" (P2) Cura da fada: +10hp!", 90, 6);
-
     }
 
     @Override
@@ -59,7 +45,6 @@ public class Fairy extends Jogador {
         }
         TextDungeon.clean();
         TextDungeon.hpbars(this, aliado);
-
     }
 
     @Override
@@ -103,20 +88,20 @@ public class Fairy extends Jogador {
     
     public void mini(){
         System.out.println(cor);
-        System.out.println("⠀⠈⠘⣿⣿⣶⣅⡀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢀⣼⢞⡿⠀");
-        System.out.println("⠀⠀⠀⠸⣟⣷⢿⣟⣶⣄⡠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢄⣼⣟⢕⡷⠁⠐");
-        System.out.println("⠀⠀⠀⠀⠻⣽⣫⢿⣳⣟⣿⣤⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⢟⡽⣜⣳⠃⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠙⢿⣷⣽⣝⢾⣞⢿⣶⣀⠀⡀⠀⠀⠀⠈⢠⣗⡣⢈⠀⠀⠀⡀⢀⣴⣟⢵⣫⢾⢕⡏⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠘⢯⣻⣻⢷⣯⣯⣻⣻⣶⣄⠀⠀⠠⣠⡾⡣⡊⢆⠀⠠⠀⣠⣾⢟⣮⡫⣞⢵⠛⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠙⢷⣟⡽⣯⢿⣾⣽⣻⣷⡦⡶⢏⡫⢊⢌⠳⡄⣢⣾⢿⡫⣗⢵⣝⡾⡇⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠷⢿⣮⣯⡻⡷⣿⢶⣶⡮⡧⡷⢂⣴⡿⣝⣵⡻⣞⢿⡮⠏⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠂⢀⠈⠙⣛⡻⢾⢯⢚⡝⡖⡬⢏⠻⠝⠯⠚⠝⠋⠁⠀⠐⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⢛⡳⢖⣖⢖⣾⢯⣯⣈⣁⡀⢱⣏⠺⡰⡅⠙⠒⠦⡐⡴⡚⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣷⣧⡪⣝⣙⢟⡻⠻⠅⠌⢄⠑⠁⠀⠀⠀⠠⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢵⢪⢝⠵⠸⠡⡈⢂⠑⡐⢤⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠋⢙⡉⡐⢄⢅⠬⠎⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⡞⠉⠈⠁⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠗⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠈⠘⣿⣿⣶⣅⡀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢀⣼⢞⡿⠀");
+        System.out.println("          ⠀⠀⠀⠸⣟⣷⢿⣟⣶⣄⡠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢄⣼⣟⢕⡷⠁⠐");
+        System.out.println("          ⠀⠀⠀⠀⠻⣽⣫⢿⣳⣟⣿⣤⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⢟⡽⣜⣳⠃⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠙⢿⣷⣽⣝⢾⣞⢿⣶⣀⠀⡀⠀⠀⠀⠈⢠⣗⡣⢈⠀⠀⠀⡀⢀⣴⣟⢵⣫⢾⢕⡏⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠘⢯⣻⣻⢷⣯⣯⣻⣻⣶⣄⠀⠀⠠⣠⡾⡣⡊⢆⠀⠠⠀⣠⣾⢟⣮⡫⣞⢵⠛⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠙⢷⣟⡽⣯⢿⣾⣽⣻⣷⡦⡶⢏⡫⢊⢌⠳⡄⣢⣾⢿⡫⣗⢵⣝⡾⡇⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠷⢿⣮⣯⡻⡷⣿⢶⣶⡮⡧⡷⢂⣴⡿⣝⣵⡻⣞⢿⡮⠏⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠂⢀⠈⠙⣛⡻⢾⢯⢚⡝⡖⡬⢏⠻⠝⠯⠚⠝⠋⠁⠀⠐⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢛⡳⢖⣖⢖⣾⢯⣯⣈⣁⡀⢱⣏⠺⡰⡅⠙⠒⠦⡐⡴⡚⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣷⣧⡪⣝⣙⢟⡻⠻⠅⠌⢄⠑⠁⠀⠀⠀⠠⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢵⢪⢝⠵⠸⠡⡈⢂⠑⡐⢤⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠃⠋⢙⡉⡐⢄⢅⠬⠎⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⡞⠉⠈⠁⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("          ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠗⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
     }
 }
 
