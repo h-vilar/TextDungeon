@@ -9,6 +9,7 @@ public class Werewolf extends Jogador {
 
     public Werewolf(int maxhp, String nome, int dano, int def){
         this.DANO = dano;
+        this.DANOBASE = dano;
         this.DEF = def;
         this.cor = Cores.AMARELO;
         this.maxhp = maxhp;
@@ -18,10 +19,11 @@ public class Werewolf extends Jogador {
                 " e também resistente, mas carece de inteligência. O Lobisomem pode proteger o aliado da morte.\n\n";
     }
 
+
+
     @Override
-    //soco direto
+//soco direto
     public void habilidade1(Enemy enemy, Jogador aliado) {
-        TextDungeon.clean();
         if(!enemy.Airborne){
             if(enemy.Toxic){
                 this.hp-=DANO; //tomou o proprio dano
@@ -34,14 +36,15 @@ public class Werewolf extends Jogador {
         }else{
             Musica.efeito("sound/wrong.wav");
             enemy.state=3;}
+        TextDungeon.clean();
         TextDungeon.hpbars(this, aliado);
+
+        //passiva();
     }
 
     @Override
-    //tremor
+//tremor
     public void habilidade2(Enemy enemy, Jogador aliado) {
-        TextDungeon.clean();
-        TextDungeon.hpbars(this, aliado);
         if(!enemy.Airborne){
             if(enemy.Fragile){
                 enemy.hp-=DANO*2;
@@ -52,24 +55,34 @@ public class Werewolf extends Jogador {
             }
         } else {enemy.state=3;//miss
         }
-    }
-
-    @Override
-    //proteger aliado
-    public void habilidade3(Enemy enemy, Jogador aliado) {
         TextDungeon.clean();
         TextDungeon.hpbars(this, aliado);
-        aliado.DEF++;
-        enemy.state=3;
     }
 
     @Override
-    //arremessar pedra
+//proteger aliado
+    public void habilidade3(Enemy enemy, Jogador aliado) {
+        aliado.DEF++;
+        enemy.state = 3;
+        TextDungeon.clean();
+        TextDungeon.hpbars(this, aliado);
+        Musica.efeito("sound/enchant.wav");
+        System.out.printf("\n\n"+cor);
+        mini();
+        TextDungeon.piscar(Cores.AMARELO_BRILHANTE+"  Proteção do lobisomem: +100 DEF!", 90, 10);
+        TextDungeon.clean();
+        TextDungeon.hpbars(this, aliado);
+    }
+
+    @Override
+//arremessar pedra
     public void habilidade4(Enemy enemy, Jogador aliado) {
         TextDungeon.clean();
         if(!enemy.Reflexive){
             enemy.hp-=DANO;
+            TextDungeon.screenhit(cor);
             if(enemy.Airborne){
+                enemy.hp-=DANO;
                 enemy.state=2; enemy.Airborne=false;
             }
         }else{
@@ -85,10 +98,10 @@ public class Werewolf extends Jogador {
 
         System.out.println(Cores.RESET+Cores.FUNDO_AMARELO);
         System.out.printf("Insira o número: O que o Lobo fará?\n");
-        System.out.println("   1. Soco direto");
-        System.out.println("   2. Tremor/Stomp");
-        System.out.println("   3. Proteger aliado");
-        System.out.println("   4. Arremessar rocha"+Cores.RESET);
+        System.out.println("   1. Ataque: Soco direto");
+        System.out.println("   2. Ataque: Tremor/Stomp");
+        System.out.println("   3. Defesa: Proteger aliado");
+        System.out.println("   4. Ataque: Arremessar rocha"+Cores.RESET);
     }
     
     public void mini(){

@@ -2,7 +2,7 @@ package MainGame;
 
 import Enemies.*;
 import Player.*;
-import Sound.Musica;
+import Sound.*;
 import Text.*;
 
 import javax.swing.*;
@@ -11,64 +11,68 @@ import java.util.Scanner;
 
 public class Main {
 
+    private static boolean inicio = true;
     private static Scanner sc;
     private static ArrayList<Enemy> inimigos = new ArrayList<>();
     private static ArrayList<Jogador> herois = new ArrayList<>();
     private static Jogador P1, P2;
 
-    public static void TextDungeon() {
+    public static void TextDungeon() { //aqui está t0do o roteiro do jogo, linear
 
-        Configuracao();
+        Historia.start();
+        
+        if(inicio){ Configuracao(); inicio = false; }
         System.out.println(Cores.AMARELO_intro);
-        Musica.loop("sound/landwithnodragons.wav"); espera(2);
+        Musica.loop("sound/landwithnodragons.wav"); espera(2000);
 
-        Historia.olho(); espera(1);
-        TextDungeon.escrever(Historia.intro, 40); espera(1);
+        Historia.olho(); espera(1000);
+        TextDungeon.escrever(Historia.intro, 40); espera(4000);
 
-        TextDungeon.clean();
+        TextDungeon.clean(); espera(500);
         TextDungeon.screenhit2();
 
         Historia.roster();
         Selecao(); espera(1); TextDungeon.clean(); 
-        Musica.efeito("sound/steps.wav"); espera(2);
+        Musica.efeito("sound/steps.wav"); espera(2000);
 
-        
+        //Enemy Boss = new Boss(208, "⛧ O DIABO ⛧", 16, 10);
         
         //caminhos1
         Historia.hall();
         Historia.caminho1(); opcao(1,2);
         TextDungeon.clean();
-        Historia.hall(); Musica.parar(); espera(2);
-        TextDungeon.escrever("\n\n\n      ...um inimigo estava a espreita!", 20); espera(1);
+        Historia.hall(); Musica.parar(); espera(2000);
+        TextDungeon.escrever("\n\n\n      ...um inimigo estava a espreita!", 20); espera(1000);
         TextDungeon.screenhit2();
         
         Enemy Enemy1 = inimigos.remove(Jogo.criarNumeroAleatorio(inimigos.size()));
-        Musica.loop("sound/mortviafountain.wav"); //espera(1);
-        TextDungeon.batalha(P1, P2, Enemy1); //1
+        Musica.loop("sound/mortviafountain.wav");
+        TextDungeon.batalha(P1, P2, Enemy1);
 
         TextDungeon.clean();
-        Musica.loop("sound/landwithnodragons.wav"); espera(2);
+        Musica.loop("sound/landwithnodragons.wav"); espera(2000);
 
+        
         
         //caminhos2
         Musica.efeito("sound/steps.wav");
         Historia.corridor();
         Historia.caminho2(); opcao(1,2);
         TextDungeon.clean();
-        Musica.efeito("sound/steps.wav"); espera(1);
+        Musica.efeito("sound/steps.wav"); espera(1000);
         Historia.anchor();
         Historia.caminho22(); opcao(1,2);
         TextDungeon.clean();
-        Historia.anchor(); Musica.parar(); espera(2);
-        TextDungeon.escrever("\n\n\n      ...um inimigo estava a espreita!", 20); espera(1);
+        Historia.anchor(); Musica.parar(); espera(2000);
+        TextDungeon.escrever("\n\n\n      ...um inimigo estava a espreita!", 20); espera(1000);
         TextDungeon.screenhit2();
         
         Enemy Enemy2 = inimigos.remove(Jogo.criarNumeroAleatorio(inimigos.size()));
-        Musica.loop("sound/mortviafountain.wav"); espera(1);
+        Musica.loop("sound/mortviafountain.wav");
         TextDungeon.batalha(P1, P2, Enemy2);
         
         TextDungeon.clean();
-        Musica.loop("sound/landwithnodragons.wav"); espera(2);
+        Musica.loop("sound/landwithnodragons.wav"); espera(2000);
         
         
         
@@ -77,16 +81,16 @@ public class Main {
         Historia.arches();
         Historia.caminho3(); opcao(1,2);
         TextDungeon.clean();
-        Musica.efeito("sound/steps.wav"); espera(1);
+        Musica.efeito("sound/steps.wav"); espera(1000);
         Historia.stairs();
         Historia.caminho33(); opcao(1,2);
         TextDungeon.clean();
-        Historia.stairs(); Musica.parar(); espera(2);
-        TextDungeon.escrever("\n\n\n      ...um inimigo estava a espreita!", 20); espera(1);
+        Historia.stairs(); Musica.parar(); espera(2000);
+        TextDungeon.escrever("\n\n\n      ...um inimigo estava a espreita!", 20); espera(1000);
         TextDungeon.screenhit2();
         
         Enemy Enemy3 = new Angel(60, "✝ O ANJO ✝", 13, 0);
-        Musica.loop("sound/mortviafountain.wav"); espera(1);
+        Musica.loop("sound/mortviafountain.wav");
         TextDungeon.batalha(P1, P2, Enemy3);
 
         TextDungeon.clean();
@@ -97,24 +101,24 @@ public class Main {
         Historia.bones();
         Historia.caminho4(); opcao(1,2);
         TextDungeon.clean();
-        Musica.efeito("sound/steps.wav"); espera(1);
+        Musica.efeito("sound/steps.wav"); espera(1000);
         Historia.skull();
         Historia.caminho44(); opcao(1,2);
         TextDungeon.clean();
-        Historia.skull(); espera(2);
-        TextDungeon.escrever(Cores.VERMELHO_BRILHANTE+"\n\n\n      ...TARDE DEMAIS.", 20); espera(1);
+        Historia.skull(); espera(2000);
+        TextDungeon.escrever(Cores.VERMELHO_BRILHANTE+"\n\n\n      ...TARDE DEMAIS.", 20); espera(1000);
         TextDungeon.screenhit2();
         
-        Enemy Boss = new Boss(100, "⛧ O DIABO ⛧", 10, 10);
-        Musica.loop("sound/mortviafountainBoss.wav"); espera(1);
+        
+        //Boss Fight
+        Enemy Boss = new Boss(208, "⛧ O DIABO ⛧", 16, 10);
+        Musica.loop("sound/mortviafountainBoss.wav"); espera(100);
         TextDungeon.batalha(P1, P2, Boss);
 
         TextDungeon.clean();
 
 
         
-        //fim
-        Musica.loop("sound/ending.wav");
         Historia.fim();
     }
 
@@ -122,6 +126,7 @@ public class Main {
 
         //TextDungeon(); //pra provar que o console pane é apenas um capricho e o jogo é o mesmo sem e
 
+        
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("TextDungeon");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -137,17 +142,17 @@ public class Main {
     public static void Configuracao(){
         //Robot rob = new Robot(40, "ROBÔ DAS RUÍNAS", 20, 0);
         //LavaGolem lav = new LavaGolem(30, "GOLEM DE LAVA", 20, 0);
-        Angel ang = new Angel(60, "✝ O ANJO ✝", 13, 0);
-        Slime sli = new Slime(40, "SLIME", 5, 0);
-        Succubus suc = new Succubus(30, "♥  A SUCCUBUS ♥", 12, 0);
+        Angel ang = new Angel(60, "✝ O ANJO ✝", 11, 0);
+        Slime sli = new Slime(30, "SLIME", 7, 0);
+        Succubus suc = new Succubus(30, "♥  A SUCCUBUS ♥", 8, 0);
         inimigos.add(sli);
         inimigos.add(suc);
         
 
-        Fairy fada =       new Fairy(26, "Fada ♠", 3, 0); //botei 40 so pra vizualizar no cel
-        Werewolf lobi = new Werewolf(60, "Lobisomem ♦", 8, 0); //mas tb nem sei se 100 é definitivo
-        Mermaid m =            new Mermaid(38, "Tritão ♥", 5, 0);
-        Gnome d = new Gnome(30, "Gnomo ♣", 4, 0);
+        Fairy fada =       new Fairy(26, "Fada ♠", 6, 0);
+        Werewolf lobi = new Werewolf(60, "Lobisomem ♦", 12, 0);
+        Mermaid m =            new Mermaid(41, "Tritão ♥", 1, 0);
+        Gnome d = new Gnome(32, "Gnomia ♣", 8, 0);
         herois.add(fada);
         herois.add(lobi);
         herois.add(m);
@@ -166,7 +171,7 @@ public class Main {
         int n1 = opcao(1, herois.size());
         P1 = herois.remove(n1 - 1);
 
-        TextDungeon.clean();
+        TextDungeon.clean(); TextDungeon.screenhit2();
         Historia.roster();
 
         TextDungeon.escrever("\n             Player 2, escolha seu herói: \n\n\n", 40);
@@ -178,6 +183,7 @@ public class Main {
         }
         int n2 = opcao(1, herois.size());
         P2 = herois.remove(n2 - 1);
+        TextDungeon.screenhit2();
     }
 
     public static int opcao(int min, int max) { /** Lê um número de min a max (inclusive). Repete até o jogador digitar algo válido. */
@@ -196,7 +202,7 @@ public class Main {
     }
 
     public static void espera(long s){
-        try{Thread.sleep((s*1000));}catch(Exception e){}
+        try{Thread.sleep((s));}catch(Exception e){}
     }
 
 

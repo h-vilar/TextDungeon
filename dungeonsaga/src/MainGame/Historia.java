@@ -10,65 +10,96 @@ public class Historia {
                 " arquitetura diferente ao resto da masmorra -- com vários corredores em arcos e um piso em mármore de xadrez -- porém," +
                 " com a luz baixa, é difícil de ver o que há adiante... \n\n\n\n  Pela esquerda, dá pra sentir uma corrente fresca de ar;\n" +
                 "  Pela direita, se ouve um baixo ruído abafado e constante.\n\nComo prosseguir?\n\n     1) Pela direita\n     2) Pela esquerda";
-        TextDungeon.escrever(desc, 1);
+        TextDungeon.escrever(desc, 40);
     }
     
     
     public static void caminho2(){ //corridor +
-        String desc ="     Prosseguindo após essa batalha fácil, vocês chegam em um corredor rústico com paredes de tijolos." +
-                " É possivel ver no teto marcações que parecem armadilhas se estendendo pelos seguimentos... \n\n\n\n   Como prosseguir?" +
-                "\n\n    1) Correr rápido através\n     2) Atravessar lentamente";
+        String desc ="       Após a batalha rápida, os heroís caminham adiante até chegar num corredor rústico da masmorra. "+
+        " Pelo teto, é possivel enxergar marcações e aberturas que parecem algum mecanismo. Será isso algum tipo de portão, ou"+
+        " será que são armadilhas?\n\nComo prosseguir?\n\n     1) Atravessar rapidamente\n     2) Atravessar lentamente";
         TextDungeon.escrever(desc, 40);
     }
     public static void caminho22(){ // anchor
-        String desc ="     Nada aconteceu. No final do corredor há uma porta aberta com escadas para cima, ao lado de um simbolo de âncora." +
-                "Há rastros de sangue pela porta e pelos degraus da escada. Ao lado do simbolo de âncora tem um caminho mal iluminado. \n\n\n\n" +
-                "     Como prosseguir?\n\n     1) Subir as escadas ensanguentadas\n    2) Seguir pelo caminho escuro";
+        String desc ="       Nada ocorreu. Ao fim do corredor, há uma porta aberta com escadas a cima, e um símbolo de âncora "+
+        "ao lado da porta, na parede.  Um rastro de sangue percorre as escadas e, ao lado do símbolo há um outro corredor, porém"+
+        " completamente obscuro...\n\nComo prosseguir?\n\n     1) Subir as escadas ensanguentadas\n     2) Seguir pela lateral obscura";
         TextDungeon.escrever(desc, 40);
     }
     
     
     public static void caminho3(){ //arches + 
-        String desc ="";
+        String desc ="       Prosseguindo pela masmorra, os heróis se surpreendem novamente: agora com a beleza dos arcos adiante."+
+        "\n      Esse segmento se assemelha a uma capela e tem vitrais quebrados nas paredes ao lado. Será que ocorreu uma luta recentemente?"+
+        "\n\nComo prosseguir?\n\n     1) Olhar pelas vitrais\n     2) Continuar reto pelos arcos";
         TextDungeon.escrever(desc, 40);
     }
     public static void caminho33(){ //  stairs (até o Anjo)
-        String desc ="";
+        String desc ="       Lá, havia uma passagem. Seguindo pela passagem, vocês chegam em uma grande escadaria de mármore,"+
+        " porém os degraus seguem uns pela esquerda e outros pela direita. É dificil enxergar o que há no final dos degraus..."+
+        "\n\nComo prosseguir?\n\n     1) Subir pela esquerda\n     2) Subir pela direita";
         TextDungeon.escrever(desc, 40);
     }
     
     
     public static void caminho4(){ //bones + 
-        String desc ="";
-        TextDungeon.escrever(desc, 40);
+        String desc ="       ...O que será que isso significou? Os heroís especulam... Logo a frente, no final da capela, a única"+
+        " saída é um grande buraco no chão. Após entrar, vocês chegam num túnel grotesco, cheio de esqueletos e, o que parecem ser"+
+        " paredes feitas de CARNE, como se estivessem dentro das entranhas de uma criatura. Há uma energia ruim e um mal pressentimento."+
+        "      As paredes parecem vivas - se contraem aleatoriamente - tudo no ambiente é hostil.\n\nComo prosseguir?     1) Andar rente as paredes"+
+        "\n     2) Andar estritamente ao meio do túnel";
+        TextDungeon.escrever(desc, 20);
     }
     public static void caminho44(){ //  skull (até o Diabo)
-        String desc ="";
-        TextDungeon.escrever(desc, 40);
+        String desc ="       ...Chegando numa grande caverna ao final do túnel, no meio do chão há uma espécie de círculo de ritual"+
+        " - um pentagrama com runas estranhas desenhadas - e um crânio bizarro no meio. Velas acesas ao redor... o que estavam fazendo aqui?"+
+        "     Vocês presumem que isso não pode ser coisa boa. O ar está ficando rarefeito!\n\nComo prosseguir?     1) Fugir rapidamente para trás"+
+        "\n     2) Destruir crânio no círculo";
+        TextDungeon.escrever(desc, 20);
     }
     
+    public static void ultimate(){
+        Musica.efeito("sound/star.wav");
+        for(int i=0; i<200; i++){
+        System.out.printf("%s⠉⠑⠋⠟⠾⠽⣞⠶⣆⢦⣠⢀⡀⠁%s⠈⠉⠑⠋⠟⠾⠽⣞⠶⣆⢦⣠⢀⡀%s⣀⢠⡰⣰⢲⣜⣣⢽⡱⢣⠝⠲⠙%s⠓⠊⠶⢩⠮⣵⡹⣞⡴⣡⢆⣀%s⠈⠉⠑⠋⠟⠾⠽⣞⠶⣆⢦⣠⢀⡀%s⠈⠉⠑⠋⠟⠾⠽⣞⠶⣆⢦⣠",
+        Cores.VERMELHO, Cores.AMARELO, Cores.VERDE, Cores.CIANO, Cores.AZUL, Cores.MAGENTA);
+            TextDungeon.espera(5);
+    }
+        System.out.println(Cores.RESET);
+        Musica.efeito("sound/star.wav");
+        TextDungeon.screenhit(Cores.VERDE_AGUA);
+    }
     
     public static void fim(){
-        String desc ="";
+        TextDungeon.clean();
+        Musica.loop("sound/Dreamy.wav");
+        TextDungeon.espera(2300);
+        ending();
+        String desc ="      O caminho para a superfície estava logo adiante... \n\n\n      Os heróis subiram cansados, porém um grande alívio"+
+        " toma conta ao respirarem o ar fresco e verem a linda paisagem da noite estrelada. Foi um dia surreal, mas finalmente tudo acabou...";
         TextDungeon.escrever(desc, 60);
+        TextDungeon.espera(50000);
+        TextDungeon.clean();
+        Musica.parar();
+        System.exit(0);
     }
 
     public static void roster(){
         System.out.println(Cores.AMARELO_intro);
-        System.out.println("⢂⡐⡀⢂ ⠀  ⠀  ⠀  ⠀  ⠀  ⠀ ⡐⢠⡂⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠰⡁⠆⡌⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢢⡜⠧⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣰⣼⣴⣧⣆⣠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⣌⠖⠁⠀⠀⠀⠀⠀⠀⠀⠀⡀⢰⢀⡂⢄⡀⠀⠀⠀⠀⠀⠠⠀⡂⢄⠠⢀⠀⠀⠀");
-        System.out.println("⠀⠁⡘⠰⢌⡱⢌⡐⢀⠀⠀⠀⠀⢄⡂⠄⠀⠀⢀⠐⣬⠓⡼⠁⠀⠀⠀⠀⠀⡀⠀⡀⢌⣾⣿⣿⣿⣿⣿⣿⣧⣰⡴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢱⢾⡄⢀⠀⣤⠛⠀⠈⠀⠄⡌⠐⠀⠀⠀⠀⠐⢜⡞⣯⣽⢺⠄⠡⡀⠀⠀⠠⢑⢢⣩⢼⢧⣁⢎⡐⠀");
-        System.out.println("⠀⠀⠀⡑⢢⠘⠄⠳⣀⠂⠄⠀⡌⡜⣿⠃⠀⡀⢢⡙⣤⠛⠄⠁⠀⠀⠀⣀⣦⣷⣶⣿⣿⣿⣽⣿⣿⣿⣿⣷⢿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣈⠿⣼⣮⣟⣦⣄⠰⠀⣌⠺⣄⢉⠠⡀⠀⠀⢉⢺⡜⢷⡟⣹⠎⠰⣠⣦⡴⡀⢎⣶⢹⣋⢻⡜⡆⡇⠄");
-        System.out.println("⠀⠀⠀⠀⠂⡉⠜⡰⢠⠉⢆⠱⡾⡽⢿⠗⡠⢜⡡⢚⠤⢋⠀⠀⠀⠀⠀⣼⣿⣿⡿⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣆⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣐⡾⡿⣳⣟⡮⠀⢯⣛⠰⣊⡿⢰⠉⠂⠁⠀⠀⠈⠆⡙⣳⣟⠡⠘⠶⢛⣿⣖⣿⡰⡘⢮⣽⢫⠞⣡⠂⠈⠀");
-        System.out.println("⠀⠀⠀⠀⠀⡀⠐⠠⢁⠊⣄⢣⡴⣱⢮⣖⡑⠊⠔⠃⠌⠀⠀⠀⠠⣰⣶⣿⣿⣁⠀⢀⢸⣿⣿⣿⣿⣿⣿⣿⣿⡛⠿⢿⣿⣷⣷⣶⡀⠀⠀⠀⠀⠀⢀⡶⡭⠋⢀⣹⢾⡳⠄⢠⣟⢲⡟⢬⠁⠈⠀⠀⠀⠀⠀⠁⠰⠩⢼⡂⠁⠀⣸⣿⣿⣿⣷⣬⢲⣌⡟⣌⠡⠈⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠱⠎⢶⣊⡙⢌⢡⣸⣱⡿⡌⠛⠲⠜⠂⠀⠀⠀⠀⢱⣿⣏⠉⠉⠿⣠⣼⣿⣿⣿⣿⣿⣏⡁⠻⠿⠁⠀⠈⠋⠉⠻⣿⠁⠀⠀⠀⠀⡐⡼⠉⠀⡴⣋⠜⣡⠟⡰⠀⠭⣾⢍⠂⠈⠀⠀⠀⠀⠀⠀⠀⠁⠀⠚⣿⣶⣴⣿⡏⠰⣿⣿⣟⣿⡔⣐⠠⠁⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠘⣦⢭⡹⣮⣷⣿⣿⠍⠀⠀⠀⠀⠀⠀⠀⠀⠀⠌⣿⣿⣷⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⣀⠦⠋⠀⢠⡙⢦⣉⢾⣽⢎⡑⠀⢐⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣷⣿⣿⠹⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠐⠈⠳⢽⡿⢿⠛⠁⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠛⢛⣫⣿⣿⣿⠿⠛⠙⠿⣿⣿⣿⣷⠀⠀⠀⠀⠀⠀⢀⠢⣐⠰⠉⠀⠀⠀⢂⢹⠢⣼⡟⢡⠊⠐⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡟⣼⢏⡎⣿⡇⠹⡿⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠠⢱⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣾⣿⣿⡿⠉⠀⠀⠈⢿⣿⡿⠟⠋⠀⠀⠀⠀⠀⠀⢢⡑⡈⠆⠀⠀⠀⠀⠀⢎⡱⣿⠀⠁⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣏⠀⣿⢈⠜⣿⣯⠀⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣈⣾⡟⠁⠈⠀⠀⠀⠀⠀⠈⢿⣷⣾⡄⠀⠀⠀⠀⠀⠈⠂⠀⠁⠀⠀⠀⠀⠀⠀⢎⡱⢿⣄⠀⠀⠀⣀⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢿⢠⡿⢈⠰⣹⣿⣇⠀⠀⠀⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠻⠛⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⡎⢿⢿⣶⣷⢿⡛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠸⣽⣏⠆⡃⢌⣿⣿⣆⡀⣄⡠⠀⠀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⠀       ⢀⠀⡀⠈⠄⢃⠘⠠⢁⠀⡀ ⠀  ⠀ ⠀⠀⠀⠀⣀⢦⣰⣼⣷⡿⣌⢣⠙⣆⢚⣿⣿⣿⣷⣦⣑⡀⠀⠀");
-        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠈⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠠⠁⠈⠉⠉⠋⠙⠋⠉⠋⠉⠋⠉⠉⠁⠈⠐⠀");
+        System.out.println("⠀⠀⠀⠀⠀⢂⡐⡀⢂ ⠀  ⠀  ⠀  ⠀  ⠀  ⠀ ⡐⢠⡂⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠰⡁⠆⡌⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢢⡜⠧⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣰⣼⣴⣧⣆⣠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⣌⠖⠁⠀⠀⠀⠀⠀⠀⠀⠀⡀⢰⢀⡂⢄⡀⠀⠀⠀⠀⠀⠠⠀⡂⢄⠠⢀⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠁⡘⠰⢌⡱⢌⡐⢀⠀⠀⠀⠀⢄⡂⠄⠀⠀⢀⠐⣬⠓⡼⠁⠀⠀⠀⠀⠀⡀⠀⡀⢌⣾⣿⣿⣿⣿⣿⣿⣧⣰⡴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢱⢾⡄⢀⠀⣤⠛⠀⠈⠀⠄⡌⠐⠀⠀⠀⠀⠐⢜⡞⣯⣽⢺⠄⠡⡀⠀⠀⠠⢑⢢⣩⢼⢧⣁⢎⡐⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⡑⢢⠘⠄⠳⣀⠂⠄⠀⡌⡜⣿⠃⠀⡀⢢⡙⣤⠛⠄⠁⠀⠀⠀⣀⣦⣷⣶⣿⣿⣿⣽⣿⣿⣿⣿⣷⢿⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣈⠿⣼⣮⣟⣦⣄⠰⠀⣌⠺⣄⢉⠠⡀⠀⠀⢉⢺⡜⢷⡟⣹⠎⠰⣠⣦⡴⡀⢎⣶⢹⣋⢻⡜⡆⡇⠄");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⡉⠜⡰⢠⠉⢆⠱⡾⡽⢿⠗⡠⢜⡡⢚⠤⢋⠀⠀⠀⠀⠀⣼⣿⣿⡿⠛⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣆⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣐⡾⡿⣳⣟⡮⠀⢯⣛⠰⣊⡿⢰⠉⠂⠁⠀⠀⠈⠆⡙⣳⣟⠡⠘⠶⢛⣿⣖⣿⡰⡘⢮⣽⢫⠞⣡⠂⠈⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠐⠠⢁⠊⣄⢣⡴⣱⢮⣖⡑⠊⠔⠃⠌⠀⠀⠀⠠⣰⣶⣿⣿⣁⠀⢀⢸⣿⣿⣿⣿⣿⣿⣿⣿⡛⠿⢿⣿⣷⣷⣶⡀⠀⠀⠀⠀⠀⢀⡶⡭⠋⢀⣹⢾⡳⠄⢠⣟⢲⡟⢬⠁⠈⠀⠀⠀⠀⠀⠁⠰⠩⢼⡂⠁⠀⣸⣿⣿⣿⣷⣬⢲⣌⡟⣌⠡⠈⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠱⠎⢶⣊⡙⢌⢡⣸⣱⡿⡌⠛⠲⠜⠂⠀⠀⠀⠀⢱⣿⣏⠉⠉⠿⣠⣼⣿⣿⣿⣿⣿⣏⡁⠻⠿⠁⠀⠈⠋⠉⠻⣿⠁⠀⠀⠀⠀⡐⡼⠉⠀⡴⣋⠜⣡⠟⡰⠀⠭⣾⢍⠂⠈⠀⠀⠀⠀⠀⠀⠀⠁⠀⠚⣿⣶⣴⣿⡏⠰⣿⣿⣟⣿⡔⣐⠠⠁⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣦⢭⡹⣮⣷⣿⣿⠍⠀⠀⠀⠀⠀⠀⠀⠀⠀⠌⣿⣿⣷⣿⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⣀⠦⠋⠀⢠⡙⢦⣉⢾⣽⢎⡑⠀⢐⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⣿⣿⣷⣿⣿⠹⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠈⠳⢽⡿⢿⠛⠁⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠛⢛⣫⣿⣿⣿⠿⠛⠙⠿⣿⣿⣿⣷⠀⠀⠀⠀⠀⠀⢀⠢⣐⠰⠉⠀⠀⠀⢂⢹⠢⣼⡟⢡⠊⠐⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡟⣼⢏⡎⣿⡇⠹⡿⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⢱⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣾⣿⣿⡿⠉⠀⠀⠈⢿⣿⡿⠟⠋⠀⠀⠀⠀⠀⠀⢢⡑⡈⠆⠀⠀⠀⠀⠀⢎⡱⣿⠀⠁⠀⠀⠀⢸⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣏⠀⣿⢈⠜⣿⣯⠀⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣈⣾⡟⠁⠈⠀⠀⠀⠀⠀⠈⢿⣷⣾⡄⠀⠀⠀⠀⠀⠈⠂⠀⠁⠀⠀⠀⠀⠀⠀⢎⡱⢿⣄⠀⠀⠀⣀⣿⡏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⢿⢠⡿⢈⠰⣹⣿⣇⠀⠀⠀⠀⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠻⠛⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⡎⢿⢿⣶⣷⢿⡛⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠸⣽⣏⠆⡃⢌⣿⣿⣆⡀⣄⡠⠀⠀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⠀       ⢀⠀⡀⠈⠄⢃⠘⠠⢁⠀⡀ ⠀  ⠀ ⠀⠀⠀⠀⣀⢦⣰⣼⣷⡿⣌⢣⠙⣆⢚⣿⣿⣿⣷⣦⣑⡀⠀⠀");
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠈⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠠⠁⠈⠉⠉⠋⠙⠋⠉⠋⠉⠋⠉⠉⠁⠈⠐⠀");
     }
     
     public static void anchor(){
@@ -409,9 +440,93 @@ System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
         try{Thread.sleep(800);}catch(Exception e){}
         }
 
-        Main.TextDungeon(); // reinicia
+        System.exit(0);
     }
 
+    public static void ending(){
+        System.out.println(Cores.AZUL_BRILHANTE);
+        System.out.println("⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠠⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⢀⠀⠠⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠌⠄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠂⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠁⠂⠐⠠⠀⡀⡀⠀⠀⠀⠀⠠⢀⢈⠈⠄⠈⠂⠂⢄⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⡢⠃⠋⠁⠁⠁⠈⠐⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠂⠄⠀⠀⠀⠀⠂⠂⡀⠀⠀⠀⠁⠅⠂⠄⡀⡀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⡎⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠁⠈⠄⠄⠀⠀⠀⠁⠀⠀⠀⠐⠄⠀⠀⠐⢐⢐⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢐⢜⠌⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠠⢀⠀⠀⠀⠀⠀⠀⠁⠐⠠⠠⠠⠠⠀⠀⠀⠈⠀⡀⠀⢂⠢⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠠⡣⡃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⡀⠐⠄⠀⠀⢄⠀⠈⠈⠌⠄⡀⠀⠀⠂⠢⠀⢈⢂⢂⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢎⢎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠠⢀⢁⠀⠄⠄⠐⠠⠀⠀⠂⠄⠀⠀⠈⠌⠄⠢⠨⢀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢎⢦⢀⠀⠀⠀⠀⠀⠀⠀⢀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⡐⠄⠄⡀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈⢐⠐⠌⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠈⠨⠠⠑⠄⢅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠑⠕⢕⠤⡄⡄⡄⡄⠎⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⡈⠪⠠⠡⠡⡁⡂⠅");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠨⠐⡀⠀⠀⠀⠄⢀⠀⠀⠀⠁⠁⠡⡁⠁⠁⢂⠑⠔⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠁⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⡢⠪⠨⠨⢘⠐⢀⢀⠂");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⠐⠌⠂⠀⠀⠀⠀⠀⠀⡂⡀⠁⢅⠢⠡⡑⠔⢄⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡄⠣⠂⠌⠌⠌⢀⠐⢐⠐⠈");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠐⠄⠀⠀⠀⠀⠀⠐⠠⢁⢂⠈⠐⠠⢁⢂⠢⠡⡑⡐⡐⢔⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⡐⠌⠎⠌⠌⠌⠌⠠⠠⠀⠐⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠂⠌⡐⠠⠐⠨⠨⢈⢂⠂⠌⠢⠨⠨⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢄⢆⠑⠔⠌⠌⠌⠠⠠⢈⠢⢁⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠡⠀⠈⠐⠠⠨⢈⠨⠨⠐⢐⢐⠀⠄⠄⠅⡁⠅⠕⢄⢀⠀⠀⠀⡄⠄⢄⢄⢄⢀⠀⠀⠀⡀⢢⢑⠡⡁⡃⠢⡢⢠⠠⠠⠨⢊⢂⠂⠅⠅⠅⠅⠄⠅⠁⠠⠐⠀⠀⠄⠌⠀⠀⠁");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠨⠈⠐⠐⠀⢀⢀⠀⠁⠅⡂⡂⠌⡈⠈⠐⠄⠅⡑⡐⠠⠡⡑⡑⡠⢑⢐⢐⢐⠡⠡⠡⡑⡐⡐⠄⢅⢑⢐⠡⠈⡂⠌⠨⠨⠐⠀⠈⠈⠈⠀⠀⠐⠀⠁⠀⢀⠠⠠⠀⠂⠈⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠠⠀⠀⠀⠁⠂⠈⠄⠅⠅⡂⠨⢈⢂⢂⠢⠨⢐⢐⢐⠠⠁⠅⠅⢐⠐⠨⢈⢂⢂⢂⠂⠑⠈⠈⠢⠨⠐⠐⠈⠈⠀⠄⠄⠐⠐⠐⠈⠐⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠄⠄⠅⢁⠂⠂⠀⠀⠀⠀⠈⠈⠀⠀⠀⠀⠀⠀⠠⠠⠠⠡⠠⠀⠂⠂⠂⠈⠀⠠⠠⠠⠀⠂⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⢀⠠⠠⠠⠠⠠⠠⠠⠠⠠⠠⠠⠠⠠⠠⠠⠠⡀⡀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈⡀⢄⢐⢐⢐⢐⢐⢐⢐⢐⢐⢐⢐⠐⢐⢐⢐⢐⢐⢐⢐⢐⢐⢐⢐⢐⢐⢐⠠⠠⠠⠠⡀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠂⡂⡂⡂⡂⠁⢁⠀⠀⠂⠂⠂⠀⠈⠈⠀⠅⠁⠂⠐⠨⠈⡈⠂⠂⠂⡂⡑⡐⠄⢄⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢀⠠⠠⠠⠠⠠⢀⢂⢂⢂⠢⡈⠂⠈⠀⠀⠀⠀⠀⠐⠐⠀⠀⠀⠀⠀⠀⠀⠀⠂⠂⠂⡂⡂⠀⠀⠀⠐⠐⡐⡐⠌⠌⢌⢐⠐⠄⠅⠄⡀⡀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠁⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠠⠀⠀⠀⠀⠀⠁⠂⠂⢑⢐⢐⢐⢐⢐⢐⢐⢐⢐⠐⠌⠌⠌⠌⢌⢂⢂⠂⠂⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠤⡠⠤⠠⡢⡀⠀⢀⢀⠀⠀⠀⠁⠁⠂⠂⠅⠅⠅⡑⡐⠄⢅⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠈⠀⠀⠀⠁⠐⠀⠀⠀⠀⠐⠠⠀⠀⠢⠀⠀⠀⠐⠐⡐⡐⡐⡐⠄⢅⠅⠅⢅⢑⢐⢐⠀⠀⠀⠀⠀⠀⠀⠀⠠⠠⠂⠂⠂⢢⠠⠀⠀⠀⠀⢤⢱⠡⠍⠎⠉⠑⠐⠈⠉⠊⢆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠂⠨⠠⠠⢀⢀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠐⠐⠐⠠⠠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠐⠐⠠⠀⡀⠐⢐⠠⢑⠐⠌⢌⠢⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠁⠀⠀⠀⠀⠀⠀⠈⢎⢮⢈⠀⠈⠂⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠁⠀⠂⠅");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠂⠄⡀⠀⠀⠀⠀⠀⠀⢀⠈⠐⠠⠀⠀⢀⢀⠐⡀⡀⠐⠠⢈⠐⠨⢈⢂⠑⠠⠡⡑⡐⠄⠄⡀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢈⢊⡊⡒⢄⣀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⠂⠂⠄⠀⠀⠀⠀⠀⠀⠀⠀⡀⠢⠈⡐⠠⢀⠀⠀⠀⠀⠀⠀⠁⠂⡂⠢⢀⢀⠀⠈⠠⢁⠐⠠⠡⠡⠡⡈⠢⠠⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⡈⠆⠖⠜⠬⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠐⠐⠀⠀⠀⠀⠀⠈⠈⠄⠈⠈⠠⠡⠠⠀⠀⠀⠀⠀⠀⢄⠈⠐⠐⠌⡐⠄⠄⠌⠠⠈⠌⡐⠨⡈⡂⠌⠌⠢⠠⠀⠀⠀⠀⠀⠀⠈⠈⠈⠀⠀⠀⠀⠠⠍⠍⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠄⠌⠐");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠠⠀⠨⢈⠈⠈⠄⠄⠠⠀⠀⠈⠂⠂⠀⠈⠨⠨⠨⠨⠨⠐⠄⠅⡐⠈⠨⠨⠨⠨⠨⠨⠨⠨⠡⠡⡑⠄⠄⢄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡠⠠⠠⠡⠑⠨⠨⠨⠨");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈⠀⠂⠀⠁⠁⠀⠀⠀⠀⠀⠀⠈⠈⠌⠌⢌⢈⠂⢂⢁⢂⢂⢈⢈⠈⠌⠌⠌⠈⠢⠨⠨⠨⠠⠡⠡⠡⠡⠡⠡⠡⠡⢑⠑⠅⡑⡂⡂⡒⡐⡐⡐⠄⢅⢑⠨⠨⠨⠨⠈⢈⠨⠀⢀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠐⠐⠐⠀⠀⢀⠀⠀⠀⠈⠐⠐⠨⠐⠐⠐⠐⠐⡐⠌⡐⠨⠨⡐⡀⡁⡁⡁⠅⠅⠅⠅⠅⠅⠅⠅⡑⠄⠅⡑⡐⡐⡀⡀⡂⡂⠌⠨⠐⠐⠐⠐⠨⠨⠨⠐⠨⠨⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠁⠂⠄⠄⠀⠀⠀⠀⠀⠀⠀⠀⠈⠈⠐⠐⡐⡐⠐⠠⠡⠡⠡⠡⠡⠡⠡⢑⠠⠡⢑⢐⢐⢐⠀⡂⡂⠂⡑⠨⠠⢑⠨⠨⠨⠨⠨⠨⠨⠨⢐");
+    }
+    
+    public static void title(){
+        System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣄⣠⣄⣠⣄⣠⣄⣠⣄⣠⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣶⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡃⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡀⠀⠀⠀⠀⢀⢀⠀⠀⠀⠀⠀⠀⡀⢀⠀⢀⣹⣿⣿⡀⡀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡃⠀⠀⠀⠀⣠⣶⣿⣿⣿⣿⣿⣷⣦⡀⠀⢻⣿⣿⣆⠀⠀⢀⣾⣿⡿⢫⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡃⠀⠀⠀⣼⣿⣿⠋⠉⠀⠉⣉⣿⣿⣿⡄⠀⠙⣿⣿⣧⣴⣿⣿⠟⠀⠀⠉⣹⣿⣿⠉⠉⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡃⠀⠀⢸⣿⣿⣧⣴⣶⣾⣿⣿⣿⠿⠟⠃⠀⠀⠈⢻⣿⣿⣿⠋⠀⠀⠀⠀⢼⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡃⠀⠀⠸⣿⣿⣿⠿⠟⠛⠉⠁⠀⢀⡀⠀⠀⠀⣰⣿⣿⣿⣿⣧⡀⠀⠀⠀⢺⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢀⣤⣤⣤⣤⣤⣤⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⡃⠀⠀⠀⠻⣿⣿⣦⣄⣀⣀⣠⣴⣿⣿⡀⢀⣼⣿⡿⠃⠈⢻⣿⣷⣄⠀⠀⢹⣿⣿⣄⣀⣠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢐⣿⣿⣿⠿⣿⣿⣿⣿⣿⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⠃⠀⠀⠀⠀⠈⠻⢿⣿⣿⣿⣿⠿⠟⠁⢰⣿⣿⠟⠁⠀⠀⠀⠹⣿⣿⡦⠀⠈⠻⢿⣿⣿⡿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢈⣿⣿⡇⠀⠀⠀⠈⠙⠻⣿⣿⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢈⣿⣿⡇⠀⠀⠀⠀⠀⠀⠘⣿⣿⣿⡀⠀⢀⣀⣀⠀⠀⠀⠀⠀⢀⣀⡀⠀⠀⢀⣀⡀⢀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣠⣀⣤⣠⣤⣤⡄⠀⠀⠀⢀⣀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⣀⣀⠀⠀⠀⠀⠀⢀⣀⡀⢀⣀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢈⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠸⣿⣿⡇⠀⢾⣿⣿⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⠃⠀⣠⣾⣿⣿⣿⣿⣿⣿⣶⡄⠀⠀⢀⣴⣿⣿⣿⣿⣿⣿⣷⣦⡀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣿⣷⣆⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢈⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⡏⠀⣻⣿⣿⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⣿⣿⣿⠋⠀⠀⠈⢹⣿⣿⡄⢀⣾⣿⡿⠁⠀⠀⠀⠙⣿⣿⣆⠀⣼⣿⣿⠋⠁⠀⢀⣈⣿⣿⣿⡄⢠⣿⣿⡟⠉⠀⠀⠀⠉⢿⣿⣿⡄⠀⣿⣿⣿⠋⠀⠀⠀⠹⣿⣿⡆⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢈⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⣼⣿⣿⠃⠀⣽⣿⣿⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⣿⣿⡇⠀⠀⠀⠀⠠⣿⣿⡇⠨⣿⣿⡇⠀⠀⠀⠀⠀⣼⣿⣿⢠⣿⣿⣧⣴⣶⣿⣿⣿⡿⠿⠛⠃⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⣿⣿⣷⠀⣿⣿⣯⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢈⣿⣿⡇⠀⠀⠀⠀⠀⣠⣾⣿⣿⠏⠀⠀⢾⣿⣿⠀⠀⠀⠀⢀⣿⣿⡇⠀⠀⣿⣿⡇⠀⠀⠀⠀⠐⣿⣿⡇⠀⢻⣿⣷⣤⣀⣀⣀⣴⣿⣿⠃⠀⣿⣿⣿⠿⠛⠋⠉⠀⠀⢀⣀⠀⢹⣿⣿⡀⠀⠀⠀⠀⠀⢠⣿⣿⡗⠀⣿⣿⡷⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⢈⣿⣿⣧⣤⣤⣴⣶⣿⣿⣿⠟⠁⠀⠀⠀⠘⣿⣿⣧⣄⣀⣤⣾⣿⣿⡇⠀⠀⣿⣿⡇⠀⠀⠀⠀⢈⣿⣿⡇⠀⠀⣹⣿⣿⣿⣿⣿⣿⣿⡁⠀⠀⠹⣿⣿⣷⣤⣀⣀⣤⣴⣿⣿⠄⠈⢿⣿⣿⣦⣄⣀⣠⣴⣿⣿⡟⠁⠀⣿⣿⣟⠀⠀⠀⠀⠀⣿⣿⡇⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠈⠿⠿⠿⠿⠿⠿⠟⠛⠋⠀⠀⠀⠀⠀⠀⠀⠘⠻⢿⣿⣿⡿⠟⠿⠿⠇⠀⠀⠿⠿⠇⠀⠀⠀⠀⠀⠿⠿⠇⠀⠀⠘⠿⠋⠁⠀⠉⢻⣿⣿⡄⠀⠀⠈⠙⠿⢿⣿⣿⡿⠿⠛⠁⠀⠀⠀⠙⠻⠿⣿⣿⣿⠿⠛⠉⠀⠀⠀⠿⠿⠏⠀⠀⠀⠀⠀⠿⠿⠇⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣶⣧⠀⠀⠀⠀⢀⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⣿⣿⣧⣤⣤⣤⣾⣿⡿⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠿⢿⣿⠿⠟⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀");
+    }
+    
+    public static void start(){
+        int tempo=150;
+        Musica.efeito("sound/levelup.wav");
+        for(int i=0; i<4; i++){
+            System.out.println(Cores.VERMELHO); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.LARANJA); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.AMARELO); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.VERDE_LIMAO); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.VERDE_AGUA); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.CIANO); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.AZUL); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.ROXO); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            System.out.println(Cores.MAGENTA); title(); TextDungeon.espera(tempo); TextDungeon.clean();
+            
+        }
+    }
 
 
 

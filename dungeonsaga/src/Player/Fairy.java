@@ -1,7 +1,7 @@
 package Player;
 
 import Enemies.Enemy;
-import Sound.Musica;
+import Sound.*;
 import Text.Cores;
 import Text.TextDungeon;
 
@@ -9,6 +9,7 @@ public class Fairy extends Jogador {
 
     public Fairy(int maxhp, String nome, int dano, int def){
         this.DANO = dano;
+        this.DANOBASE = dano;
         this.DEF = def;
         this.cor = Cores.ROSA;
         this.nome = nome;
@@ -16,18 +17,24 @@ public class Fairy extends Jogador {
         this.hp = maxhp;
         sinopse = "Uma alada e delicada criatura da floresta mágica, a Fada não é muito forte... porém tem um" +
                 " ótimo alcance contra qualquer inimigo e incríveis poderes de cura. A fada se regenera um pouco a cada round.\n\n";
+
     }
+    
 
     @Override
     public void habilidade1(Enemy enemy, Jogador aliado) { //cura
         passiva();
-        aliado.hp+=10;
+        aliado.hp+=30;
         enemy.state = 3;
         TextDungeon.clean();
         TextDungeon.hpbars(this, aliado);
         Musica.efeito("sound/enchant.wav");
-        System.out.printf("\n\n");
-        TextDungeon.piscar(Cores.VERDE_BRILHANTE+" (P2) Cura da fada: +10hp!", 90, 6);
+        System.out.printf("\n\n"+cor);
+        mini();
+        TextDungeon.piscar(Cores.VERDE_BRILHANTE+"  Cura da fada: +30hp!", 90, 10);
+        TextDungeon.clean();
+        TextDungeon.hpbars(this, aliado);
+
     }
 
     @Override
@@ -36,7 +43,7 @@ public class Fairy extends Jogador {
         if(enemy.Airborne){
             Musica.efeito("sound/slash.wav");
             TextDungeon.screenhit(cor);
-            enemy.hp-=10;
+            enemy.hp-=DANO*2;
             enemy.state = 2;
             enemy.Airborne=false;
         }else{
@@ -45,6 +52,7 @@ public class Fairy extends Jogador {
         }
         TextDungeon.clean();
         TextDungeon.hpbars(this, aliado);
+
     }
 
     @Override
@@ -54,7 +62,7 @@ public class Fairy extends Jogador {
         if(!enemy.Airborne){
             Musica.efeito("sound/slash.wav");
             TextDungeon.screenhit(cor);
-            enemy.hp-=10;
+            enemy.hp-=DANO*2;
         } else {
             Musica.efeito("sound/wrong.wav");
             enemy.state = 3;
@@ -66,13 +74,14 @@ public class Fairy extends Jogador {
     @Override
     public void habilidade4(Enemy enemy, Jogador aliado) { //guaranteed hit
         passiva();
+        TextDungeon.screenhit2();
         TextDungeon.clean();
         TextDungeon.hpbars(this, aliado);
-        enemy.hp-=5;
+        enemy.hp-=DANO;
     }
 
     public void passiva(){
-        this.hp += 8;
+        this.hp += 9;
     }
 
     @Override
@@ -80,10 +89,10 @@ public class Fairy extends Jogador {
 
        System.out.println(Cores.RESET+Cores.FUNDO_MAGENTA);
         System.out.printf("Insira o número: O que a Fada fará?\n");
-        System.out.println("   1. Curar Aliado");
-        System.out.println("   2. Brilho Cintilante Acima");
-        System.out.println("   3. Brilho Cintilante Abaixo");
-        System.out.println("   4. Vinhas Pegajosas"+Cores.RESET);
+        System.out.println("   1. Buff: Curar Aliado");
+        System.out.println("   2. Ataque: Brilho Cintilante Acima");
+        System.out.println("   3. Ataque: Brilho Cintilante Abaixo");
+        System.out.println("   4. Ataque: Vinhas Pegajosas"+Cores.RESET);
     }
     
     public void mini(){

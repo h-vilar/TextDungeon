@@ -2,7 +2,7 @@ package Enemies;
 
 import MainGame.Jogo;
 import Player.Jogador;
-import Sound.Musica;
+import Sound.*;
 import Text.Cores;
 import Text.TextDungeon;
 
@@ -51,7 +51,7 @@ public class Succubus extends Enemy {
             System.out.printf(Cores.MAGENTA+"░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓██████████▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░");
             try {Thread.sleep(5);} catch (Exception e) {}
         }
-        TextDungeon.screenhit(Cores.FUNDO_BRANCO_BRILHANTE);
+        TextDungeon.screenhit(Cores.MAGENTA_BRILHANTE);
 
 
     }
@@ -104,9 +104,9 @@ public class Succubus extends Enemy {
         System.out.printf("\n\n\n\n\n");
         nerf();
         TextDungeon.escrever(Cores.MAGENTA+"\nUgh.... eu vou lembrar de vocês..." +
-                "\n\n\n\n\n   ..e o meu senhor vai saber disso aqui.", 60);
-        TextDungeon.escrever(Cores.RESET+"\n\n       SUCCUBUS cai no chão e afunda para baixo, como se fosse uma sombra. O caminho está livre.", 40);
-        try{Thread.sleep(2000);}catch(Exception e){}
+                "\n\n\n\n\n   ..e o meu senhor vai saber disso aqui.", 70);
+        TextDungeon.escrever(Cores.RESET+"\n\n       SUCCUBUS cai no chão e afunda para baixo, como se fosse uma sombra. O caminho está livre.", 50);
+        try{Thread.sleep(3000);}catch(Exception e){}
     }
     
     //@Override

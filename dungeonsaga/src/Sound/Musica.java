@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * O Clip do Java já toca numa thread própria (do sistema de áudio), então a música
  * continua mesmo que o jogo fique parado em Scanner.nextLine() ou Thread.sleep().
  */
-public class Musica {
+public class Musica{
 
     /** Todos os sons que estão tocando agora (música + efeitos). */
     private static final List<Clip> tocando = new CopyOnWriteArrayList<>();

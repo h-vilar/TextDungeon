@@ -3,7 +3,7 @@ package Enemies;
 import Player.Jogador;
 import Text.*;
 import MainGame.Jogo;
-import Sound.Musica;
+import Sound.*;
 
 public class Angel extends Enemy{
 
@@ -19,17 +19,22 @@ public class Angel extends Enemy{
         this.AntiMagic = true;
         
         this.state = 1;
-        this.drama = 10;
+        this.drama = 30;
     }
 
     @Override
     public void intro() {
-
+        String desc = Cores.CIANO+"         Um ser de luz surge abrindo suas asas e seus braços em direção a vocês:"+
+        "\n\n -Que bom que chegaram, aventureiros. Eu estava esperando por vocês... agora, larguem as armas e rendam-se,"+
+        " pois eu vou lhes conceder a benção divina da SALVAÇÃO, AGORA!"+Cores.CIANO_BRILHANTE;
+        
+        TextDungeon.escrever(desc, drama);
     }
 
     @Override
     public void death() {
-       TextDungeon.clean();
+
+       TextDungeon.clean();
         Musica.parar();
         TextDungeon.espera(1500);
         System.out.printf("\n\n\n\n\n");
@@ -42,7 +47,8 @@ public class Angel extends Enemy{
 
     @Override
     public void Art() {
-       System.out.println(Cores.CIANO_BRILHANTE);
+
+       System.out.println(Cores.CIANO_BRILHANTE);
         System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⡀⠀");
 System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠘⢧⠓⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⢠⡔⡆⢙⠠⠌⠁⠀");
 System.out.println("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⢋⢦⡙⢦⣅⠂⠄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⡾⣍⡞⠸⡡⠉⣀⡄⠀⠀");
@@ -207,25 +213,28 @@ System.out.println("⠀⠀⠀⠀⠰⠡⠏⢀⣡⠞⣴⠫⠜⠁⡐⠀⠀⠀⢀⠌
     
     @Override
     public void ATTACK1(Jogador P1, Jogador P2) {
-       Musica.efeito("sound/damagewip.wav");
+        TextDungeon.screenhit(Cores.CIANO_BRILHANTE);
+       Musica.efeito("sound/damagewip.wav");
         switch (Jogo.criarNumeroAleatorio(1)){
-            case 0: P1.hp-=DANO;
-            case 1: P2.hp-=DANO;
+            case 0: P1.hp-=DANO; break;
+            case 1: P2.hp-=DANO; break;
         }
     }
 
     @Override
     public void ATTACK2(Jogador P1, Jogador P2) {
-       Musica.efeito("sound/damagewip.wav");
+
+       Musica.efeito("sound/damagewip.wav");
         switch (Jogo.criarNumeroAleatorio(1)){
-            case 0: P1.hp-=DANO/2;
-            case 1: P2.hp-=DANO/2;
+            case 0: P1.hp-=DANO/2; break;
+            case 1: P2.hp-=DANO/2; break;
         }
     }
 
     @Override
     public void ATTACK3(Jogador P1, Jogador P2) {
-       P1.hp-=DANO*2;
+
+       P1.hp-=DANO*2;
         P2.hp-=DANO*2;
 
         // tsunami (otimizar)
@@ -234,26 +243,36 @@ System.out.println("⠀⠀⠀⠀⠰⠡⠏⢀⣡⠞⣴⠫⠜⠁⡐⠀⠀⠀⢀⠌
             System.out.printf(Cores.CIANO+"░░░░░░░░░░░░░░░░░░░░░░░▒▒▒▒▒▒▒▒▒▒▒▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▒▒▒▒▒▒▒▒▒▒▒░░░░░░░░░░░░░░░░░░░░░░░");
             try {Thread.sleep(5);} catch (Exception e) {}
         }
-        TextDungeon.screenhit(Cores.FUNDO_BRANCO_BRILHANTE);
+        TextDungeon.screenhit(Cores.CIANO_BRILHANTE);
     }
 
     @Override
     public void state1() {
-       Art();
+
+       Art();
         switch(Jogo.criarNumeroAleatorio(2)){
-            case 0:
-            case 1:
-            case 2:
+            case 0:TextDungeon.escrever(Cores.CIANO+"    -No paraíso, vocês vão me agradecer por isso. Minha missão é clara: estou aqui para arrebatá-los!\n\n"+
+            "    DEUS quer que vocês se salvem!"+Cores.CIANO_BRILHANTE, drama); break;
+            case 1:TextDungeon.escrever(Cores.CIANO+"     -Não temam, pequenos. A vida é passageira, assim como as dores,"+
+            " mas a glória será eterna, vou mostrar a vocês!"+Cores.CIANO_BRILHANTE, drama); break;
+            case 2:TextDungeon.escrever(Cores.CIANO+"    -Mesmo cometendo tamanha blasfêmia, vocês estão sendo abençoados com"+
+            " a misericórdia de DEUS. Depois que a batalha acabar, TUDO fará sentido."+Cores.CIANO_BRILHANTE, drama); break;
         }
     }
 
     @Override
     public void state2() {
-
+        down();
+        TextDungeon.escrever(Cores.CIANO+"         -Porque vocês fazem isso? Porque resistem? Estão desafiando o divino!"+
+        "\n\n  O anjo cai e levanta o gume de sua espada, se defendendo..."+Cores.CIANO_BRILHANTE, drama);
     }
 
     @Override
     public void state3() {
+        prep();
+        TextDungeon.escrever(Cores.CIANO+"       -Insolentes... tratam a eternidade de suas almas como se não fossem nada."+
+        " Vocês sabem o que está em jogo? Não sabem o privilégio da MINHA espada, ao invés do poderia ser?"+
+        "\n\n  O anjo voa e empunha a espada em um ângulo indefensável!"+Cores.CIANO_BRILHANTE, drama);
 
     }
 }
